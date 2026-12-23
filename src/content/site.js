@@ -35,7 +35,7 @@ export const site = {
     greeting: "Hi, I'm",
     name: ['Paridhi', 'Bansal'],
     role: 'Marketing Analytics & Consumer Insights',
-    supporting: 'Marketing · Analytics · Consumer psychology',
+    location: 'Vancouver, BC · Open to roles across Canada',
     // The first word is shown when the split-flap interaction is off.
     question: { before: 'Why do people', words: ['click', 'buy', 'come back', 'scroll past'], after: '?' },
     reveal: 'You just did. Curiosity gap.',
@@ -46,7 +46,7 @@ export const site = {
       { label: 'Resume', link: 'resume', style: 'secondary' },
       { label: 'LinkedIn', link: 'linkedin', style: 'secondary' },
     ],
-    photo: { src: '/photo.jpg', alt: 'Paridhi Bansal, smiling' },
+    photo: { src: '/photo.jpg', alt: 'Paridhi Bansal, smiling', caption: "UBC Psych + Data · '26" },
   },
 
   // Section titles. `accent` is the one word shown in script; it must appear in `text`.

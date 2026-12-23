@@ -3,7 +3,7 @@
 // Flags are turned on one at a time, in the build stage that adds the interaction.
 
 export const features = {
-  splitFlapHero: false, // stage 2: the last word of the hero question flips
+  splitFlapHero: true, // stage 2: the last word of the hero question flips
   postmarkStamps: false, // stage 3: postmark lands on a stamp with a thud
   visitReport: false, // stage 4: "Your visit, analyzed" receipt (section hidden while off)
   chartDraw: false, // stage 5: project charts draw on scroll
@@ -12,6 +12,6 @@ export const features = {
   twoFormats: false, // stage 8: same story as article and infographic
   bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)
   blushBlob: false, // stage 10: blob in the Blush card
-  smallTouches: false, // stage 11: photo tilt, stamp-press buttons, card expand animation
+  smallTouches: true, // on since stage 2 for the hero: photo tilt, stamp-press buttons (card expand comes in stage 11)
   postmarkSound: false, // optional thud sound, stays off by default
 }

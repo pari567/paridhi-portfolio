@@ -1,0 +1,65 @@
+/* Split-flap word (interaction 1). Only transform and opacity animate. */
+.flap-line { display: inline-flex; align-items: center; white-space: nowrap; }
+.flap-button {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: inline-flex; border-radius: 6px; padding: 2px 0;
+}
+.flap-button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
+.flap-button:hover .flap-tile:not(.is-blank) { box-shadow: inset 0 0 0 1px rgba(242, 214, 136, .5), 0 3px 6px -2px rgba(0, 0, 0, .6); }
+.flap-word { display: inline-flex; gap: .06em; perspective: 400px; }
+
+.flap-tile {
+  position: relative; display: inline-grid;
+  width: .66em; height: 1.14em;
+  background: linear-gradient(180deg, #24130e 0 50%, #1c0e0a 50% 100%);
+  color: var(--butter);
+  border-radius: .08em;
+  box-shadow: inset 0 0 0 1px rgba(246, 238, 220, .12), 0 3px 6px -2px rgba(0, 0, 0, .6);
+  font-style: italic;
+}
+/* The split line across the middle of each tile */
+.flap-tile::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: rgba(0, 0, 0, .55); pointer-events: none;
+}
+.flap-tile.is-blank { background: transparent; box-shadow: none; width: .3em; }
+.flap-tile.is-blank::after { display: none; }
+
+.flap-face {
+  grid-area: 1 / 1; display: grid; place-items: center;
+  line-height: 1; backface-visibility: hidden;
+}
+.flap-new { opacity: 0; }
+.flap-tile:not(.is-flipping) .flap-old { opacity: 0; }
+.flap-tile:not(.is-flipping) .flap-new { opacity: 1; }
+
+/* Old letter folds away, then the new letter folds in. */
+.flap-tile.is-flipping .flap-old {
+  animation: flap-out calc(var(--flip) / 2) ease-in var(--delay) both;
+}
+.flap-tile.is-flipping .flap-new {
+  animation: flap-in calc(var(--flip) / 2) var(--ease-out) calc(var(--delay) + var(--flip) / 2) both;
+}
+@keyframes flap-out {
+  from { transform: rotateX(0deg); opacity: 1; }
+  to { transform: rotateX(-90deg); opacity: 1; }
+}
+@keyframes flap-in {
+  from { transform: rotateX(90deg); opacity: 1; }
+  to { transform: rotateX(0deg); opacity: 1; }
+}
+
+.flap-reveal {
+  min-height: 0; margin-top: 10px;
+  font-family: var(--f-serif); font-style: italic; font-size: clamp(18px, 1.8vw, 22px);
+  color: var(--sage);
+}
+.flap-reveal:empty { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-tile.is-flipping .flap-old,
+  .flap-tile.is-flipping .flap-new { animation: none; }
+}
+
+/* The changing word sits on its own line, so its length never reflows the page. */
+.hero-question .flap-line { display: flex; margin-top: .06em; }

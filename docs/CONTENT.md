@@ -41,7 +41,9 @@ Last updated: December 20, 2026
 
 **Role line:** Marketing Analytics & Consumer Insights
 
-**Supporting line:** Marketing · Analytics · Consumer psychology
+**Location line** (under the role, small mono): Vancouver, BC · Open to roles across Canada
+
+**Photo caption** (small mono, on the photo stamp): UBC Psych + Data · '26
 
 **Main question:** Why do people click? (alternates: subscribe, come back, skip the email, buy, say yes, scroll past)
 

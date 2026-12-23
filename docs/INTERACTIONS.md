@@ -130,6 +130,8 @@ export const features = {
 - Pause when off-screen. Reduced motion: no blinking or tracking, a static friendly face.
 
 ## Small touches (flag: `smallTouches`)
+- Status: turned on in stage 2 for the hero only (photo tilt, rubber-stamp hero buttons).
+  The card expand animation is still to come (stage 11) and will use the same flag.
 - Photo stamp tilts slightly with the mouse (max ~4°), desktop only.
 - Buttons press down like a rubber stamp (scale .97 + 1px down, ~120ms).
 - Project cards expand smoothly into the full story (layout animation, under 0.45s). Results are
