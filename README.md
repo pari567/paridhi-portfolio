@@ -162,6 +162,24 @@ group's `usedFor`.
 When you've learned SQL, move it from `skills.learning` into a group. An empty `learning` list
 hides the "Currently learning" line.
 
+### Change a section title
+
+Titles live in `sections`. `accent` is the one word shown in script, and it must appear in `text`.
+
+```js
+projects: { text: 'Selected work', accent: 'work' },
+```
+
+### Change the "At a glance" tickets
+
+`glance` holds exactly four tickets. `unit` is optional and printed small after the number;
+`source` is the stub that says where the number comes from. Use only numbers from
+`docs/CONTENT.md`.
+
+```js
+{ number: '8', unit: 'a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
+```
+
 ### Add a certification or award
 
 ```js

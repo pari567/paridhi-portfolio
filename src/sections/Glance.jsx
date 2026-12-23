@@ -10,7 +10,10 @@ export default function Glance() {
         {site.glance.map((t) => (
           <li key={t.label} className="ticket">
             <div className="ticket-main">
-              <span className="ticket-number">{t.number}</span>
+              <span className="ticket-number">
+                {t.number}
+                {t.unit && <span className="ticket-unit"> {t.unit}</span>}
+              </span>
               <span className="ticket-label">{t.label}</span>
             </div>
             <div className="ticket-stub">

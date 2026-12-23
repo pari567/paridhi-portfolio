@@ -22,7 +22,12 @@ export default function Hero() {
               ))}
             </h1>
             <p className="hero-role">{hero.role}</p>
-            <p className="hero-supporting label">{hero.supporting}</p>
+            <p className="hero-supporting label">
+              {/* Each part stays on one line, so a line never starts with a dot. */}
+              {hero.supporting.split(' · ').map((part) => (
+                <span key={part}>{part}</span>
+              ))}
+            </p>
 
             {/* Stage 2 swaps the word for the split-flap interaction (features.splitFlapHero). */}
             <p className="hero-question">

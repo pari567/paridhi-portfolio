@@ -34,7 +34,7 @@ export default function About() {
         <ul>
           {leadership.map((l) => (
             <li key={l.role}>
-              <h3>{l.role}</h3>
+              <h4>{l.role}</h4>
               <p className="meta">
                 {l.org} · {l.dates}
               </p>

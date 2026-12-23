@@ -63,11 +63,12 @@ export const site = {
   },
 
   // "At a glance": the one row of ticket stubs after the hero. Exactly four. `source` is the stub.
+  // `unit` (optional) is printed small after the number, so long numbers keep the row even.
   glance: [
-    { number: '8,800+', label: 'newsletter subscribers I write for', source: 'The Review Course' },
-    { number: '8 a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
-    { number: '+10%', label: 'social engagement I helped grow', source: 'The Review Course' },
-    { number: '+25%', label: 'Instagram engagement, from a survey-led strategy', source: 'YumFuel' },
+    { number: '8,800+', unit: '', label: 'newsletter subscribers I write for', source: 'The Review Course' },
+    { number: '8', unit: 'a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
+    { number: '+10%', unit: '', label: 'social engagement I helped grow', source: 'The Review Course' },
+    { number: '+25%', unit: '', label: 'Instagram engagement, from a survey-led strategy', source: 'YumFuel' },
   ],
 
   labels: {

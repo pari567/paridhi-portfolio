@@ -26,3 +26,7 @@ dist-ssr
 
 # Private design reference, kept only on this Mac
 docs/reference/
+
+# Impeccable reports stay on this Mac only
+.impeccable/critique/
+.impeccable/config.local.json

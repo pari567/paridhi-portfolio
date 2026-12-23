@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="skill-groups">
         {skills.groups.map((g) => (
           <div key={g.name} className="skill-group">
-            <h3>{g.name}</h3>
+            <h3 className="skill-group-name">{g.name}</h3>
             <ul className="skill-items">
               {g.items.map((item) => (
                 <li key={item}>{item}</li>

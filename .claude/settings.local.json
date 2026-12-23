@@ -6,5 +6,10 @@
       "Read(//usr/local/bin/**)",
       "Bash(git *)"
     ]
+  },
+  "env": {
+    "IMPECCABLE_OFFLINE": "1",
+    "DO_NOT_TRACK": "1",
+    "IMPECCABLE_NO_UPDATE_CHECK": "1"
   }
 }

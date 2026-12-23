@@ -201,7 +201,9 @@ section[id] { scroll-margin-top: 88px; }
   font-weight: 600; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15;
   color: var(--butter);
 }
-.hero-supporting { margin-top: 10px; color: var(--on-dark-muted); }
+.hero-supporting { margin-top: 10px; color: var(--on-dark-muted); display: flex; flex-wrap: wrap; }
+.hero-supporting span { white-space: nowrap; }
+.hero-supporting span:not(:last-child)::after { content: "·"; margin: 0 .7em; }
 .hero-question {
   margin-top: clamp(28px, 4vw, 44px);
   font-family: var(--f-serif); font-variation-settings: "SOFT" 100;
@@ -240,7 +242,7 @@ section[id] { scroll-margin-top: 88px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   /* On phones the name, role and buttons come first; the photo follows. */
   .hero .wrap { padding-top: 104px; }
-  .photo-stamp-wrap { width: min(80%, 300px); justify-self: center; }
+  .photo-stamp-wrap { width: min(64%, 240px); justify-self: center; padding-bottom: 8px; }
 }
 
 /* ---------- Projects ---------- */
@@ -364,6 +366,11 @@ section[id] { scroll-margin-top: 88px; }
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
   }
   .stamp-btn { scroll-snap-align: center; }
+  /* Fade the right edge so it's clear more stamps sit off-screen. */
+  .stamps {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
   .postmark { width: 60px; height: 60px; right: -20px; top: -20px; }
 }
 @media (max-width: 820px) {
@@ -409,7 +416,7 @@ section[id] { scroll-margin-top: 88px; }
 .leadership { margin-top: clamp(48px, 6vw, 72px); }
 .leadership ul { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); }
 .leadership li { border-top: 1px solid var(--line); padding-top: 16px; }
-.leadership h3 { font-family: var(--f-serif); font-weight: 700; font-size: 21px; line-height: 1.2; }
+.leadership h4 { font-family: var(--f-serif); font-weight: 700; font-size: 21px; line-height: 1.2; }
 .leadership .meta { margin-top: 4px; color: var(--muted); font-size: 15px; }
 .leadership p { margin-top: 8px; font-size: 16px; }
 
@@ -459,7 +466,12 @@ section[id] { scroll-margin-top: 88px; }
   color: var(--paper); text-decoration: underline; text-decoration-color: var(--butter);
   text-underline-offset: 6px; overflow-wrap: anywhere;
 }
-.contact-details { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--on-dark-muted); }
+.contact-details { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 0; color: var(--on-dark-muted); }
+.contact-details span:not(:last-child)::after { content: "·"; margin: 0 12px; }
+@media (max-width: 560px) {
+  .contact-details { flex-direction: column; }
+  .contact-details span::after { display: none; }
+}
 .contact .btn-row { margin-top: 32px; }
 .copy-status { margin-top: 12px; min-height: 1.6em; color: var(--butter); font-size: 15px; }
 .footer {
@@ -517,6 +529,7 @@ section[id] { scroll-margin-top: 88px; }
 .ticket-main { padding: 16px 12px 14px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
 .ticket-number { font-family: var(--f-display); font-size: clamp(36px, 3.8vw, 50px); line-height: .95; color: var(--cocoa); }
 .ticket-label { font-size: 14px; line-height: 1.35; }
+.ticket-unit { font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 .ticket-stub { border-left: 2px dashed rgba(58, 33, 24, .5); display: grid; place-items: center; }
 .ticket-stub span {
   writing-mode: vertical-rl; transform: rotate(180deg);
