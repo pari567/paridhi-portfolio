@@ -367,3 +367,23 @@ stay plain.
 | Case studies (hidden until one is published) | Case *studies* |
 | Your visit, analyzed | Your visit, *analyzed* |
 | Contact | Let's *talk* |
+
+## 18. "Support or marketing?" game
+
+Approved by Paridhi. The emails are fictional.
+
+**Button:** Try it: support or marketing?
+
+**Label:** Fictional emails. My real inbox stays private.
+
+| Email | Tray | Why |
+|---|---|---|
+| My login isn't working and my course starts tomorrow. | Support | Urgent and personal. Fix it fast. |
+| Do you have anything on time management? I couldn't find it on your site. | Marketing | A content gap. If one person asks, others are searching too. |
+| Is there a student discount? | Marketing | A price objection. Worth tracking how often it comes up. |
+| Loved your last newsletter. Can you send more like it? | Marketing | Free feedback on what content works. |
+| I was charged twice this month. | Support | Billing problem. Solve it, apologize, move on. |
+
+**Scores:** 5/5. Spot on. · 4/5. Sharp eye. · 3/5. Not bad. · lower: Tricky, right?
+
+**Closing line:** Support keeps customers happy. Marketing signals tell you what to make next. That's how 50+ emails a week become ideas for content and campaigns.

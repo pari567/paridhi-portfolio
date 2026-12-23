@@ -150,8 +150,10 @@ Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience 
 - **Role stats**: 1 to 3 plain numbers per role. Large Fraunces number in `--cherry`, small mono
   label beside it, thin rules between. No boxes, no tickets. Values are listed in
   `docs/CONTENT.md` section 11.
-- **Try it strip** (The Review Course card): a dashed rule and one line, "Try it: can you spot the
-  buyer?", collapsed by default. It opens in place along the bottom of the card.
+- **Support or marketing? popup** (opened from The Review Course card, under a dashed rule): paper
+  dialog with the role card's cocoa border. Paper envelopes with a drawn flap, a sage SUPPORT tray and
+  a butter MARKETING tray, both with cocoa text, and the red postmark. Inside the popup, envelopes may
+  tilt while dragged and cast a soft shadow.
 - **Facts list (About)**: two-column definition list with mono labels and plain values.
   No ID card, no barcode.
 - **Skills**: clean grouped list (group heading + comma or dot separated items). A short

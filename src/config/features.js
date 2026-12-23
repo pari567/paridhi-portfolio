@@ -8,7 +8,7 @@ export const features = {
   visitReport: false, // stage 4: "Your visit, analyzed" receipt (section hidden while off)
   chartDraw: false, // stage 5: project charts draw on scroll
   willTheyBuy: false, // stage 6: purchase prediction widget
-  sortTheInbox: true, // stage 3: rank fictional emails, inside The Review Course card
+  sortTheInbox: true, // "Support or marketing?" popup game, opened from The Review Course card
   twoFormats: false, // stage 8: same story as article and infographic
   bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)
   blushBlob: false, // stage 10: blob in the Blush card

@@ -35,6 +35,9 @@ the more expressive way to see the same person. It must never feel irritating or
    stamps as its index, the "All roles" list went (every role is in the row), and the ticket style
    survives as one coffee chat ticket in Contact. "Sort the inbox" was built in the same stage.
 
+8. **Inbox game (December 2026)**: Paridhi replaced the inbox ranking strip with "Support or
+   marketing?", a drag-and-drop popup, and approved its emails and reasons.
+
 ## Positioning decisions
 - Lead role: **Marketing Analytics & Consumer Insights**. UX research is background, not headline.
   Don't present her mainly as a lifecycle/CRM marketer.
@@ -55,7 +58,7 @@ the more expressive way to see the same person. It must never feel irritating or
 - One specific finding from the bank dashboards, plus the chart files
 - Screenshots: Thread, Blush, the dashboard (dummy data)
 - Heartstrings rating scale (needed for the chart axis)
-- Approval of the fictional inbox emails and the original Heartstrings short story
+- Approval of the original Heartstrings short story
 
 ## How to work with Paridhi
 - She's learning Claude Code. Explain plainly, show diffs, ask before big or irreversible steps.

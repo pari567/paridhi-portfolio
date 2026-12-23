@@ -121,7 +121,7 @@ Then build the Will they buy? widget and the Online Shoppers chart. Turn on the 
 
 ## Stage 7: Sort the inbox (interaction 6)
 
-Done early, in stage 3. Skip this stage.
+Done early, then replaced by the "Support or marketing?" popup game. Skip this stage.
 
 ```
 Build interaction 6 from docs/INTERACTIONS.md inside The Review Course role. Draft five
@@ -166,7 +166,7 @@ performance check (Lighthouse mobile if available). Tell me the results and what
 ## Launch checklist
 - [ ] Resume link added in `site.js`
 - [ ] Screenshots of Thread, Blush and the dashboard (dummy data) in `public/images/`
-- [ ] Inbox emails and the Heartstrings story approved (no `draft: true` left)
+- [ ] The Heartstrings story approved (no `draft: true` left)
 - [ ] Every flag tested both on and off
 - [ ] Checked on a real phone
 - [ ] Merge `redesign` into `main` so Vercel deploys it

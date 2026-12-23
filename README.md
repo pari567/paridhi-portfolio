@@ -171,11 +171,11 @@ Titles live in `sections`. `accent` is the one word shown in script, and it must
 projects: { text: 'Selected work', accent: 'work' },
 ```
 
-### Edit the "Sort the inbox" emails
+### Edit the "Support or marketing?" game
 
-The five emails, my ranking and the reasons are in `inbox`. The order of `emails` is the order
-visitors first see; `rank` is my answer (1 = most likely to buy). Once you're happy with the
-wording, change `draft: true` to `draft: false`.
+All its text is in `inbox`. Each email has a `tray` (`'support'` or `'marketing'`, my answer) and a
+`reason`. The game shuffles the emails each time; the end screen lists them in the order they have
+in the file. `scores` are the end-screen lines, best first.
 
 ### Add a certification or award
 

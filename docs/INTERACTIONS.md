@@ -114,19 +114,27 @@ export const features = {
 - Also show honestly: the model caught only about half of actual buyers.
 - Keyboard: inputs are native range inputs and toggles with labels.
 
-## 6. Sort the inbox
-- Inside The Review Course card, as a compact strip: "Try it: can you spot the buyer?" Collapsed by
-  default; it expands in place.
-- Five **fictional** customer emails (short, generic, no real names, products, prices or company
-  details). Visitors rank them by likelihood to buy with up and down buttons (no dragging, so it
-  never competes with the swipe row). Focus stays on the email being moved, and each move is
-  announced to screen readers.
-- "See my reasoning" then shows Paridhi's ranking, a one-line reason per email, and where the
-  visitor put it. "Try again" resets.
-- Label, always visible while open: "Fictional emails. My real inbox stays private."
-- All text lives in `site.js` (`inbox`), marked `draft: true` until Paridhi approves it.
-- Nothing is saved or sent.
-- Off: the strip is not shown.
+## 6. Sort the inbox: "Support or marketing?"
+- Changed in December 2026: this popup game replaces the "can you spot the buyer?" ranking strip.
+- Entry: a small button in The Review Course card, "Try it: support or marketing?", opens a popup.
+  It is an accessible dialog: focus stays inside, Esc and a close button close it, and focus
+  returns to the button. Label inside: "Fictional emails. My real inbox stays private."
+- Five fictional emails appear as envelopes in a stack, in a new random order each time. Two mail
+  trays sit at the bottom: SUPPORT and MARKETING.
+- Drag the top envelope into a tray (Pointer Events, so mouse and touch both work). While dragged it
+  lifts (shadow) and tilts slightly with its speed. The tray under it highlights and its edge lifts.
+  Dropped anywhere else, it goes back to the stack.
+- On drop the envelope lands with a quick thud and a red postmark reading SUPPORT or MARKETING, then
+  slides into the tray. Under 0.5s in total. A counter shows 3/5 and so on.
+- Tap and keyboard: every envelope has a Support and a Marketing button. With the envelope focused,
+  Left arrow is Support and Right arrow is Marketing. Each placement is announced politely.
+- Right or wrong is not shown until the end. The end screen has the score, Paridhi's sort with a
+  one-line reason per email, the closing line, Play again and Close.
+- Reduced motion: no tilt, slide or shake. The envelope moves instantly and the postmark simply
+  appears for a moment. (Dragging still follows the pointer.)
+- Only `transform` and `opacity` are animated. No sound. Nothing is saved or sent.
+- The text is approved. It lives in `site.js` (`inbox`) and in `docs/CONTENT.md` section 18.
+- Off: the button is not shown.
 
 ## 7. Same story, two formats
 - In the Heartstrings Against Headlines project. One **original** short fictional news story
