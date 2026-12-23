@@ -165,6 +165,10 @@ These matter as much as my work experience. Give each one its full story.
 
 **Tools:** Python, scikit-learn, SHAP, pandas, pytest, Docker, Quarto
 
+**My part (draft, Paridhi to approve):** I built the data validation checks that run in the pipeline, wrote a class balance function with automated tests, made the SHAP plot easier to read and wrote its explanation, and contributed to the discussion of results.
+
+**Real numbers for charts (from the team report):** recall for buyers 0.51 (the model caught about half of actual buyers). Strongest predictors, in order: PageValues, ExitRates, ProductRelated_Duration, ProductRelated, BounceRates. Real SHAP values must come from rerunning the team pipeline; the raw and processed data are on Paridhi's Mac in Documents/Portfolio/Data & Research Projects/Online Shoppers Purchase Prediction (DSCI 310)/data.
+
 **Link:** https://github.com/UBC-DSCI-310-2025W2/dsci-310-group-09
 
 ### Bank Marketing Dashboards
@@ -180,6 +184,16 @@ These matter as much as my work experience. Give each one its full story.
 
 **Tools:** Python, Altair, Vega-Lite, pandas, Jupyter
 
+**Findings from my two views (my individual report):**
+- Single clients subscribed more often than married clients at every education level, and university-educated clients more often than those with basic education.
+- Age showed a U-shape: the youngest (18 to 25) and oldest (65+) groups had the highest subscription rates.
+- Subscriptions clustered when interest rates were low and employment was recovering.
+- Loan status made little difference (subscription rates from 10.7% to 11.7%).
+
+**Key finding to highlight:** The youngest and oldest clients were the most likely to say yes.
+
+**Interactive charts:** my two Altair dashboards are exported as Vega-Lite specs in public/data/bank/ (view1-demographics.json, view2-financial.json). Only these two are mine; don't use teammates' views.
+
 ### Heartstrings Against Headlines
 **Behavioural research** · PSYC 217 Research Methods, UBC (A+) · September to December 2023 · Team project
 
@@ -192,6 +206,8 @@ These matter as much as my work experience. Give each one its full story.
 **Why it matters for marketing:** It's an A/B test of creative: same message, different format, different reaction.
 
 **Skills:** Experiment design, survey design, research ethics, presenting findings
+
+**Study details (from our poster):** distress was rated on a 1 to 5 Likert scale using five feelings linked to personal distress (Batson, 2011): bothered, disturbed, shocked, troubled and upset. Infographic group M = 3.20 (SD 0.82); article group M = 2.67 (SD 0.83). 21 recruited, 17 analysed after attention checks. Run following TCPS 2 research ethics guidelines.
 
 **Accuracy:** Don't call the result "significant", don't say it was analyzed in SPSS or R, and don't call it an attentional bias study. Older drafts got these wrong.
 
@@ -348,8 +364,7 @@ I'd do next.
 
 ## 16. Still to come from me
 
-- My exact part in the purchase prediction project
-- One specific finding from the bank dashboards
+- Approve the draft "My part" line for the purchase prediction project
 - Screenshots of Thread, Blush and the dashboards, and a photo of me
 
 ## 17. Section titles
