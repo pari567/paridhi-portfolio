@@ -52,8 +52,8 @@ links: {
 
 ### Add a job
 
-Add an entry at the top of `jobs` (newest first). The first job is the one selected when the
-page loads. It gets a stamp automatically.
+Add an entry at the top of `jobs` (newest first). The first job is the one in view when the
+page loads. It gets a card in the swipe row and a stamp automatically.
 
 ```js
 {
@@ -73,10 +73,11 @@ page loads. It gets a stamp automatically.
     icon: 'chat',            // stethoscope, chat, blocks, apple or store
     year: '2027',
     place: 'Vancouver',      // printed around the postmark
-    number: '12',
-    numberLabel: 'reports a month',
-    color: 'sage-deep',      // cherry, sage-deep, muted, cocoa or cocoa-2
+    color: 'sage-deep',      // cherry, sage-deep, muted, cocoa, cocoa-2 or butter
   },
+  stats: [                   // the big numbers on the card, 1 to 3 of them, or []
+    { number: '12', label: 'reports a month' },
+  ],
   interaction: null,
 },
 ```
@@ -170,15 +171,11 @@ Titles live in `sections`. `accent` is the one word shown in script, and it must
 projects: { text: 'Selected work', accent: 'work' },
 ```
 
-### Change the "At a glance" tickets
+### Edit the "Sort the inbox" emails
 
-`glance` holds exactly four tickets. `unit` is optional and printed small after the number;
-`source` is the stub that says where the number comes from. Use only numbers from
-`docs/CONTENT.md`.
-
-```js
-{ number: '8', unit: 'a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
-```
+The five emails, my ranking and the reasons are in `inbox`. The order of `emails` is the order
+visitors first see; `rank` is my answer (1 = most likely to buy). Once you're happy with the
+wording, change `draft: true` to `draft: false`.
 
 ### Add a certification or award
 

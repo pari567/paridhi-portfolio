@@ -52,14 +52,22 @@ export const features = {
 - Reduced motion: no tilt or fade. The word swaps instantly.
 - Off: static "Why do people click?" with "click" on the chip.
 
-## 2. Experience: stamps and postmark
-- Selecting a stamp (click, tap, or arrow keys in a tablist) lands a red circular postmark on it
-  with a quick "thud": scale from ~1.3 to 1 with a tiny overshoot, plus a 1–2px paper shake of
-  the stamp. Then the role panel below updates (fade/slide under 0.3s).
-- Optional thud sound behind `postmarkSound` (off by default, only after a user click, very short).
-- The Review Course is selected on load, so the panel is never empty.
-- A plain list of all roles (title, org, dates) is always visible as well.
-- Reduced motion: postmark appears without scale or shake.
+## 2. Experience: swipe row, stamps and postmark
+- The roles are a horizontal row of cards, one visible at a time, built on CSS scroll-snap.
+- Ways to move: swipe, horizontal trackpad scroll, the previous and next buttons, the left and
+  right arrow keys (when focus is anywhere in the stamps, buttons or cards), or a stamp.
+- No scroll-jacking: vertical scrolling is never intercepted. A swipe moves one card at a time.
+- The stamp row above is the index. Each stamp is a link: click, tap or Enter brings its role into
+  view. The current one has `aria-current`.
+- The stamp of the role in view gets the postmark: it lands with a quick "thud" (scale about 1.35
+  to 1 with a tiny overshoot) and the stamp's paper shakes 1 to 2px. Under 0.6s in total. Jumping
+  across several roles stamps only the one you land on.
+- The Review Course is first and already postmarked on load, without animation.
+- The row takes the height of the role in view, so the page never gets longer than the longest role.
+- `postmarkStamps` controls only the thud and shake. With it off, the postmark simply appears, and
+  the swipe row, buttons, keys and stamp links all still work.
+- Optional thud sound behind `postmarkSound` (off by default, not built yet).
+- Reduced motion: the row jumps instead of gliding, and the postmark appears with no scale or shake.
 
 ## 3. Your visit, analyzed
 - A clean analytics-style report near the end, styled as a printed receipt (the section's one
@@ -107,13 +115,18 @@ export const features = {
 - Keyboard: inputs are native range inputs and toggles with labels.
 
 ## 6. Sort the inbox
-- Inside The Review Course role panel. Five **fictional** customer emails (short, generic, no real
-  names, products, prices or company details). Visitors rank them by likelihood to buy (drag on
-  desktop, up/down buttons everywhere, keyboard supported). Then "See my reasoning" shows
-  Paridhi's ranking and a one-line reason per email based on buying-intent signals.
-- Label: "Fictional emails. My real inbox stays private."
-- Claude drafts the emails and reasoning; Paridhi reviews and approves them before launch.
-  Mark them `draft: true` in `site.js` until she does.
+- Inside The Review Course card, as a compact strip: "Try it: can you spot the buyer?" Collapsed by
+  default; it expands in place.
+- Five **fictional** customer emails (short, generic, no real names, products, prices or company
+  details). Visitors rank them by likelihood to buy with up and down buttons (no dragging, so it
+  never competes with the swipe row). Focus stays on the email being moved, and each move is
+  announced to screen readers.
+- "See my reasoning" then shows Paridhi's ranking, a one-line reason per email, and where the
+  visitor put it. "Try again" resets.
+- Label, always visible while open: "Fictional emails. My real inbox stays private."
+- All text lives in `site.js` (`inbox`), marked `draft: true` until Paridhi approves it.
+- Nothing is saved or sent.
+- Off: the strip is not shown.
 
 ## 7. Same story, two formats
 - In the Heartstrings Against Headlines project. One **original** short fictional news story

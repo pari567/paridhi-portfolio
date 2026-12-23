@@ -37,6 +37,13 @@ export default function Contact() {
           <span key={d}>{d}</span>
         ))}
       </p>
+      <p className="ticket">
+        <span className="ticket-stub">{contact.ticket.stub}</span>
+        <span className="ticket-main">
+          <span className="ticket-title">{contact.ticket.title}</span>
+          <span className="ticket-detail">{contact.ticket.detail}</span>
+        </span>
+      </p>
       <div className="btn-row">
         {contact.buttons.map((b) =>
           b.action === 'copyEmail' ? (

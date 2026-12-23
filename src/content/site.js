@@ -55,7 +55,6 @@ export const site = {
 
   // Section titles. `accent` is the one word shown in script; it must appear in `text`.
   sections: {
-    glance: { text: 'At a glance', accent: 'glance' },
     experience: { text: 'Work experience', accent: 'experience' },
     projects: { text: 'Selected work', accent: 'work' },
     caseStudies: { text: 'Case studies', accent: 'studies' },
@@ -66,23 +65,16 @@ export const site = {
     contact: { text: "Let's talk", accent: 'talk' },
   },
 
-  // "At a glance": the one row of ticket stubs after the hero. Exactly four. `source` is the stub.
-  // `unit` (optional) is printed small after the number, so long numbers keep the row even.
-  glance: [
-    { number: '8,800+', unit: '', label: 'newsletter subscribers I write for', source: 'The Review Course' },
-    { number: '8', unit: 'a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
-    { number: '+10%', unit: '', label: 'social engagement I helped grow', source: 'The Review Course' },
-    { number: '+25%', unit: '', label: 'Instagram engagement, from a survey-led strategy', source: 'YumFuel' },
-  ],
-
   labels: {
     readMore: 'Read the full story',
     readLess: 'Show less',
     tools: 'Tools',
     skills: 'Skills',
     takeaway: 'What I took away',
-    allRoles: 'All roles',
     roles: 'Roles',
+    previousRole: 'Previous role',
+    nextRole: 'Next role',
+    keyNumbers: 'Key numbers',
     menu: 'Menu',
     close: 'Close',
     copyEmail: 'Copy email',
@@ -200,7 +192,8 @@ export const site = {
     next: "What I'd do next",
   },
 
-  // Newest first. The first job is selected when the page loads.
+  // Newest first. The first job is the one in view when the page loads.
+  // `stats` are the big numbers on the card. `stamp` is the small index stamp above the cards.
   jobs: [
     {
       id: 'review-course',
@@ -237,7 +230,12 @@ export const site = {
       ],
       takeaway: 'Reading 50+ questions a week is the best customer research there is.',
       tools: ['Mailchimp', 'Wix', 'Zapier', 'Google Analytics 4', 'Meta Ads Manager', 'Excel', 'OneUp', 'YouTube Studio', 'Lark'],
-      stamp: { icon: 'stethoscope', year: '2026', place: 'Vancouver', number: '8,800+', numberLabel: 'subscribers', color: 'cherry' },
+      stats: [
+        { number: '8,800+', label: 'newsletter subscribers' },
+        { number: '8', label: 'videos a month' },
+        { number: '+10%', label: 'social engagement (helped grow)' },
+      ],
+      stamp: { icon: 'stethoscope', year: '2026', place: 'Vancouver', color: 'cherry' },
       interaction: 'sortTheInbox',
     },
     {
@@ -258,7 +256,11 @@ export const site = {
       ],
       takeaway: 'Good research starts before the first question, with who shows up.',
       tools: ['Eventbrite', 'Zoom', 'Google Workspace', 'Notion'],
-      stamp: { icon: 'chat', year: '2025', place: 'Remote', number: '100+', numberLabel: 'participants', color: 'sage-deep' },
+      stats: [
+        { number: '100+', label: 'workshop participants' },
+        { number: '70 to 85%', label: 'attendance' },
+      ],
+      stamp: { icon: 'chat', year: '2025', place: 'Remote', color: 'sage-deep' },
       interaction: null,
     },
     {
@@ -276,7 +278,12 @@ export const site = {
       ],
       takeaway: 'Research only matters if the people who need it can use it.',
       tools: ['Field observation', 'Excel', 'Google Sheets', 'Canva'],
-      stamp: { icon: 'blocks', year: '2025', place: 'New Delhi', number: '50+', numberLabel: 'caregivers', color: 'muted' },
+      stats: [
+        { number: '20+', label: 'children observed' },
+        { number: '50+', label: 'caregivers' },
+        { number: '15+', label: 'visual summaries' },
+      ],
+      stamp: { icon: 'blocks', year: '2025', place: 'New Delhi', color: 'muted' },
       interaction: null,
     },
     {
@@ -294,7 +301,11 @@ export const site = {
       ],
       takeaway: 'Ask people first, then post.',
       tools: ['Qualtrics', 'Google Forms', 'Excel', 'Canva', 'Instagram Insights'],
-      stamp: { icon: 'apple', year: '2024', place: 'Remote', number: '+25%', numberLabel: 'Instagram engagement', color: 'cocoa' },
+      stats: [
+        { number: '+25%', label: 'Instagram engagement' },
+        { number: '20+', label: 'social posts' },
+      ],
+      stamp: { icon: 'apple', year: '2024', place: 'Remote', color: 'cocoa' },
       interaction: null,
     },
     {
@@ -312,10 +323,68 @@ export const site = {
       ],
       takeaway: 'My first lesson in reading people in real time.',
       tools: [],
-      stamp: { icon: 'store', year: '2022', place: 'New Delhi', number: '5', numberLabel: 'staff trained', color: 'cocoa-2' },
+      stats: [
+        { number: '5', label: 'staff trained' },
+      ],
+      stamp: { icon: 'store', year: '2022', place: 'New Delhi', color: 'butter' },
       interaction: null,
     },
   ],
+
+  // "Sort the inbox", inside The Review Course card (features.sortTheInbox).
+  // Fictional emails and draft reasoning, waiting for Paridhi's approval. Set draft to false once approved.
+  // `emails` are in the order visitors first see them. `rank` is my answer: 1 = most likely to buy.
+  inbox: {
+    draft: true,
+    prompt: 'Try it: can you spot the buyer?',
+    disclaimer: 'Fictional emails. My real inbox stays private.',
+    instructions: 'Put these in order, most likely to buy at the top.',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    movedTo: 'is now number',
+    reveal: 'See my reasoning',
+    revealHeading: "How I'd rank them",
+    yourRank: 'You put this at number',
+    closing: "The most urgent email isn't always the one closest to buying.",
+    reset: 'Try again',
+    emails: [
+      {
+        id: 'login',
+        subject: "Can't log in!",
+        body: "I signed up last month and my password isn't working. Please help, I need this today.",
+        rank: 5,
+        reason: "They've already bought, so there's no new sale here. I'd still answer this one first.",
+      },
+      {
+        id: 'compare',
+        subject: 'Which option is right for me?',
+        body: "I'm deciding between the short course and the full one. What's the main difference?",
+        rank: 3,
+        reason: "They're asking which one, not whether. A clear answer could settle it.",
+      },
+      {
+        id: 'sample',
+        subject: 'Free sample?',
+        body: "Do you have a sample lesson? I'm just looking around for now, maybe for next year.",
+        rank: 4,
+        reason: "Interested, but not soon. I'd send the sample and set a reminder to follow up.",
+      },
+      {
+        id: 'spot',
+        subject: 'Is there still space?',
+        body: "I'd like to start this weekend. Is there a spot left, and can I pay by card today?",
+        rank: 1,
+        reason: 'A start date and a payment question. They have decided, so my job is to make it easy.',
+      },
+      {
+        id: 'invoice',
+        subject: 'Invoice for my workplace',
+        body: 'My employer covers courses like this. Could you send an invoice I can forward to them?',
+        rank: 2,
+        reason: "They're already doing the paperwork. Someone else still has to approve it, so it comes second.",
+      },
+    ],
+  },
 
   builds: [
     {
@@ -506,6 +575,8 @@ export const site = {
   ],
 
   contact: {
+    // The only ticket on the site. It sits right above the contact buttons.
+    ticket: { stub: 'Admit one', title: 'Coffee chat', detail: 'Vancouver or video call' },
     text: "I'm looking for a full-time role in marketing, analytics or consumer insights, where understanding customers shapes what a team makes and says. If that sounds like your team, I'd love to hear from you.",
     details: ['Vancouver, BC', 'Open to roles across Canada', 'Eligible to work full-time in Canada'],
     buttons: [

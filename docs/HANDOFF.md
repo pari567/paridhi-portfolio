@@ -30,6 +30,11 @@ the more expressive way to see the same person. It must never feel irritating or
    "At a glance" row of four ticket stubs after the hero, Experience moved before Projects and
    styled closely after v1 (role card with offset shadow, takeaway note on sage, tool chips).
 
+7. **Revision (stage 3, December 2026)**: Paridhi removed the "At a glance" tickets; the key numbers
+   now sit on each role card as plain stats. Experience became a horizontal swipe row with the
+   stamps as its index, the "All roles" list went (every role is in the row), and the ticket style
+   survives as one coffee chat ticket in Contact. "Sort the inbox" was built in the same stage.
+
 ## Positioning decisions
 - Lead role: **Marketing Analytics & Consumer Insights**. UX research is background, not headline.
   Don't present her mainly as a lifecycle/CRM marketer.

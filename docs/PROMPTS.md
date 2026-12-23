@@ -74,6 +74,9 @@ no new dependency. Show me how it looks, then summarise.
 
 ## Stage 3: Postmark stamps (interaction 2)
 
+Done in December 2026, with a wider brief: the Experience swipe row, stats on the role cards, the
+Contact ticket and Sort the inbox. DESIGN.md and INTERACTIONS.md describe what was built.
+
 ```
 Build interaction 2 from docs/INTERACTIONS.md: selecting a stamp lands a postmark with a
 quick thud and slight paper shake, then opens the role. Make the stamps a proper tablist
@@ -117,6 +120,8 @@ Then build the Will they buy? widget and the Online Shoppers chart. Turn on the 
 ```
 
 ## Stage 7: Sort the inbox (interaction 6)
+
+Done early, in stage 3. Skip this stage.
 
 ```
 Build interaction 6 from docs/INTERACTIONS.md inside The Review Course role. Draft five

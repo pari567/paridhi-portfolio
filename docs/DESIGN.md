@@ -5,8 +5,12 @@ Think a well-made print feature about one person: big confident type, generous s
 real charts and screenshots, and one tactile paper object per section at most.
 
 Revision (December 2026): bring back more of v1's personality in a refined way: soft colour
-bands, a small script accent in every section title, an "At a glance" ticket row, and an
-Experience section that closely follows v1.
+bands, a small script accent in every section title, and an Experience section that closely
+follows v1.
+
+Revision (stage 3, December 2026): the "At a glance" ticket row is gone. Its numbers moved onto
+the role cards as plain stats, Experience became a swipeable row of role cards, and the ticket
+style is now one single ticket in Contact.
 
 ## Keep from the v1 prototype
 - The palette and typefaces below
@@ -15,22 +19,21 @@ Experience section that closely follows v1.
 - The experience stamps and postmark
 - The experience role card (cocoa border, offset shadow), the "What I took away" note on sage,
   and tools as chips
-- Ticket stubs, but only for the one "At a glance" row after the hero
+- The ticket stub, but only as the one coffee chat ticket in Contact
 
 ## Remove from the v1 prototype
 Tape, starbursts, sticker piles, the marquee, the mood grid, the ID card, illustrated project
-covers, the skill sticker sheet, ticket stubs anywhere except "At a glance", and most tilting.
+covers, the skill sticker sheet, tickets anywhere except the one in Contact, and most tilting.
 
 ## Page order
 1. Hero (dark): role, best-work link and resume visible within seconds
-2. At a glance: one row of 4 ticket stubs (see Components)
-3. Experience
-4. Projects: Online Shoppers Purchase Prediction, Heartstrings Against Headlines, Bank Marketing Dashboards
-5. Things I've built: Thread, Blush, Personal dashboard, AI workflows, plus a "This website" line
-6. About: about text, what I'm looking for, facts list, leadership and volunteering
-7. Skills: grouped list + certifications and awards
-8. Your visit, analyzed
-9. Contact + footer
+2. Experience
+3. Projects: Online Shoppers Purchase Prediction, Heartstrings Against Headlines, Bank Marketing Dashboards
+4. Things I've built: Thread, Blush, Personal dashboard, AI workflows, plus a "This website" line
+5. About: about text, what I'm looking for, facts list, leadership and volunteering
+6. Skills: grouped list + certifications and awards
+7. Your visit, analyzed
+8. Contact + footer
 
 No "Coming next" section: nothing planned or unfinished is shown, except SQL (currently
 learning, under Skills) and Blush (marked In progress).
@@ -53,7 +56,7 @@ a status tag, a ticket, the takeaway note, the pen-mark highlight).
 | `--muted` | `#6b5246` | Secondary text on cream (passes AA) |
 | `--line` | `rgba(58,33,24,.16)` | Hairline rules |
 | `--cherry` | `#9b2f2b` | **Accent**: links, labels, key numbers, postmark, focus rings |
-| `--butter` | `#f2d688` | Sparingly: pen-mark highlight, hero role line on dark |
+| `--butter` | `#f2d688` | Sparingly: pen-mark highlight, hero role line on dark, the Patanjali stamp (cocoa on butter 10.5:1) |
 | `--sage` | `#b9d4bf` | Sparingly: chart secondary series, "live" tag |
 | `--sage-deep` | `#2f5d46` | Text on sage |
 | `--blush` | `#e9b8b0` | Sparingly: one chart highlight or tag |
@@ -88,14 +91,13 @@ Load from Google Fonts with `display=swap` and real fallbacks
 - Section heading pattern: Fraunces title with one script accent word. No numbering.
 - Section titles are listed in `docs/CONTENT.md` (section 17). Nav labels stay plain.
 - Thin rules (`--line`) separate things. Few boxes. Shadows only on the paper objects (photo
-  stamp, experience stamps, "At a glance" tickets), the experience role card's flat offset
+  stamp, experience stamps), the experience role card's flat offset
   shadow, and the visit receipt.
 - Colour bands, in page order:
 
   | Section | Band |
   |---|---|
   | Hero | `--cocoa`, faint grid texture (the only texture on the site) |
-  | At a glance | `--paper-2` |
   | Experience | `--paper` |
   | Projects | `--cocoa` |
   | Things I've built | `--sage-soft` |
@@ -112,15 +114,15 @@ Load from Google Fonts with `display=swap` and real fallbacks
 | Section | Element |
 |---|---|
 | Hero | Photo stamp with perforated edge, slight tilt that follows the mouse |
-| At a glance | Four ticket stubs |
 | Projects | None. Real charts carry this section |
 | Experience | Stamps + postmark, role card, takeaway note on sage. This section may carry more personality than the others |
 | Things I've built | None. Real screenshots, framed simply |
-| About, Skills, Contact | None |
+| About, Skills | None |
 | Your visit, analyzed | Receipt-style report (paper with a torn or zigzag bottom edge) |
+| Contact | One ticket: the coffee chat |
 
 Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience stamps, the
-"What I took away" note and the "At a glance" tickets.
+"What I took away" note and the Contact ticket.
 
 ## Components
 - **Buttons**: pill shape, DM Mono uppercase label. Primary: cherry fill + paper text on light,
@@ -129,17 +131,27 @@ Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience 
 - **Project card**: question (Fraunces italic), real chart, **result written out in plain text
   and always visible**, tools as small mono labels, link. "Read the full story" expands the card
   smoothly in place (no flip, no modal required).
-- **At a glance tickets**: one row of 4 ticket stubs, notched edges and a dashed tear line,
-  following v1. Each has a big number, a short label and a stub naming where the number comes
-  from. Numbers and labels come from "Numbers worth showing" in `docs/CONTENT.md`; the four used
-  are listed in CONTENT.md section 11. Tickets appear nowhere else. Two per row on phones.
-- **Experience stamps**: perforated stamp per role with an icon, org name, year and one number
-  with a tiny label under it. Selected stamp gets the postmark. A plain list of all roles is
-  visible too so nobody has to click.
+- **Contact ticket**: the only ticket on the site. Paper stub with notched edges and a dashed tear
+  line, following v1: "Admit one" on the stub, then "Coffee chat" and "Vancouver or video call".
+  The contact buttons sit directly under it. It is not a button itself.
+- **Experience stamps** (the index above the cards): one perforated stamp per role with only an
+  icon, company and year. No numbers. Each role has its own tone: cherry, sage-deep, muted, cocoa,
+  and butter with cocoa text for Patanjali. The role in view gets the postmark. Stamps are links to
+  their role. On narrow screens the stamps scroll sideways and the current one stays in view.
+- **Experience swipe row**: one role card visible at a time in a horizontal CSS scroll-snap row.
+  Previous and next round arrow buttons (44px) and a "1 / 5" count sit between the stamps and the
+  cards. The row is as tall as the role in view, so short roles leave no empty space. Every role's
+  title, company and dates are on its card, so there is no separate "All roles" list.
 - **Experience role card** (as in v1): paper card with a 2px `--cocoa` border, small radius and
   a flat `8px 8px 0 --cocoa` offset shadow. Left: dates and place, role, org, context, bullets.
-  Right: the "What I took away" note on `--sage` (slight tilt, Fraunces, not script), then tools
-  as chips (pill, 1.5px cocoa border, DM Mono). No tape.
+  Right: the key numbers, the "What I took away" note on `--sage` (slight tilt, Fraunces, not
+  script), then tools as chips (pill, 1.5px cocoa border, DM Mono). On phones the numbers sit
+  side by side above the bullets. No tape.
+- **Role stats**: 1 to 3 plain numbers per role. Large Fraunces number in `--cherry`, small mono
+  label beside it, thin rules between. No boxes, no tickets. Values are listed in
+  `docs/CONTENT.md` section 11.
+- **Try it strip** (The Review Course card): a dashed rule and one line, "Try it: can you spot the
+  buyer?", collapsed by default. It opens in place along the bottom of the card.
 - **Facts list (About)**: two-column definition list with mono labels and plain values.
   No ID card, no barcode.
 - **Skills**: clean grouped list (group heading + comma or dot separated items). A short

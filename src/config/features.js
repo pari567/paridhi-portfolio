@@ -4,11 +4,11 @@
 
 export const features = {
   splitFlapHero: true, // stage 2: hero word swap, v1 style (name kept from the original split-flap plan)
-  postmarkStamps: false, // stage 3: postmark lands on a stamp with a thud
+  postmarkStamps: true, // stage 3: the postmark's thud and paper shake (the swipe row works without it)
   visitReport: false, // stage 4: "Your visit, analyzed" receipt (section hidden while off)
   chartDraw: false, // stage 5: project charts draw on scroll
   willTheyBuy: false, // stage 6: purchase prediction widget
-  sortTheInbox: false, // stage 7: rank fictional emails
+  sortTheInbox: true, // stage 3: rank fictional emails, inside The Review Course card
   twoFormats: false, // stage 8: same story as article and infographic
   bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)
   blushBlob: false, // stage 10: blob in the Blush card

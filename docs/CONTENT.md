@@ -301,15 +301,15 @@ I'd do next.
 | +25% | Instagram engagement at YumFuel, from a survey-led strategy |
 | 100+ | workshop participants at Curiouser.AI |
 
-**Used in "At a glance"** (the ticket row after the hero; nowhere else). Number, label, and the
-stub that names where it comes from:
+**Shown on each role card**, as plain stats:
 
-| Number | Label | Stub |
-|---|---|---|
-| 8,800+ | newsletter subscribers I write for | The Review Course |
-| 8 a month | videos shipped through the pipeline I reworked | The Review Course |
-| +10% | social engagement I helped grow | The Review Course |
-| +25% | Instagram engagement, from a survey-led strategy | YumFuel |
+| Role | Numbers |
+|---|---|
+| The Review Course | 8,800+ newsletter subscribers · 8 videos a month · +10% social engagement (helped grow) |
+| Curiouser.AI | 100+ workshop participants · 70 to 85% attendance |
+| Rocket Learning | 20+ children observed · 50+ caregivers · 15+ visual summaries |
+| YumFuel | +25% Instagram engagement · 20+ social posts |
+| Patanjali | 5 staff trained |
 
 ## 12. Leadership and volunteering
 
@@ -324,6 +324,8 @@ stub that names where it comes from:
 **Text:** I'm looking for a full-time role in marketing, analytics or consumer insights, where understanding customers shapes what a team makes and says. If that sounds like your team, I'd love to hear from you.
 
 **Details:** Vancouver, BC · Open to roles across Canada · Eligible to work full-time in Canada
+
+**Ticket** (above the buttons): ADMIT ONE · Coffee chat · Vancouver or video call
 
 **Buttons:** Copy email · Resume · LinkedIn · GitHub
 
@@ -357,7 +359,6 @@ stay plain.
 
 | Section | Title |
 |---|---|
-| At a glance | At a *glance* |
 | Experience | Work *experience* |
 | Projects | Selected *work* |
 | Things I've built | Things I've *built* |
