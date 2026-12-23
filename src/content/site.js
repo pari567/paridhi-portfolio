@@ -50,7 +50,8 @@ export const site = {
       { label: 'Resume', link: 'resume', style: 'secondary' },
       { label: 'LinkedIn', link: 'linkedin', style: 'secondary' },
     ],
-    photo: { src: '/photo.jpg', alt: 'Paridhi Bansal, smiling', caption: "UBC Psych + Data · '26" },
+    // Two sizes of the same square crop of photo.jpg: phones download the small one.
+    photo: { src: '/photo-864.jpg', small: '/photo-640.jpg', alt: 'Paridhi Bansal, smiling', caption: "UBC Psych + Data · '26" },
   },
 
   // Section titles. `accent` is the one word shown in script; it must appear in `text`.

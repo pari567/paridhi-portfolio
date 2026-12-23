@@ -1,6 +1,7 @@
 /* v1-style word swap (interaction 1). Only transform and opacity animate. */
 .swap-line { white-space: nowrap; }
-.swap-button { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 6px; }
+.swap-button { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 6px; position: relative; }
+.swap-button::after { content: ""; position: absolute; inset: -6px 0; } /* taller tap area */
 .swap-button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
 
 .slot {

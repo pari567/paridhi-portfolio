@@ -177,6 +177,11 @@ All its text is in `inbox`. Each email has a `tray` (`'support'` or `'marketing'
 `reason`. The game shuffles the emails each time; the end screen lists them in the order they have
 in the file. `scores` are the end-screen lines, best first.
 
+### Change the photo
+
+The hero uses two square JPGs in `public/`: `photo-864.jpg` (864px) and `photo-640.jpg` (640px, for
+phones). Replace both with the same crop. `photo.jpg` is the original.
+
 ### Add a certification or award
 
 ```js

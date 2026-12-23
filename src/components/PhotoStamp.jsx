@@ -1,6 +1,8 @@
+import { PHOTO_SIZES } from './photoSizes.js'
+
 // The hero photo as a perforated postage stamp held by a clip, with a small caption.
 // `ref` points at the tilting part (used by the photo tilt small touch).
-export default function PhotoStamp({ src, alt, caption, ref }) {
+export default function PhotoStamp({ src, small, alt, caption, ref }) {
   return (
     <div className="photo-stamp-wrap">
       <div className="photo-stamp" ref={ref}>
@@ -11,7 +13,7 @@ export default function PhotoStamp({ src, alt, caption, ref }) {
           <rect x="4" y="20" width="56" height="7" rx="3" fill="var(--cocoa-2)" />
         </svg>
         <figure className="perf">
-          <img src={src} alt={alt} width="620" height="620" fetchPriority="high" />
+          <img src={src} srcSet={`${small} 640w, ${src} 864w`} sizes={PHOTO_SIZES} alt={alt} width="864" height="864" fetchPriority="high" />
           {caption && <figcaption className="photo-caption label">{caption}</figcaption>}
         </figure>
       </div>

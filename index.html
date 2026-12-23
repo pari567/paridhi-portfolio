@@ -12,6 +12,8 @@
     <meta property="og:title" content="%SITE_TITLE%" />
     <meta property="og:description" content="%SITE_DESCRIPTION%" />
     <meta name="twitter:card" content="summary" />
+    <!-- Start the hero photo early, before the JavaScript has loaded. -->
+    <link rel="preload" as="image" href="%PHOTO%" imagesrcset="%PHOTO_SET%" imagesizes="%PHOTO_SIZES%" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

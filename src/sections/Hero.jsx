@@ -69,7 +69,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <PhotoStamp ref={stampRef} src={hero.photo.src} alt={hero.photo.alt} caption={hero.photo.caption} />
+          <PhotoStamp ref={stampRef} src={hero.photo.src} small={hero.photo.small} alt={hero.photo.alt} caption={hero.photo.caption} />
         </div>
       </div>
     </header>

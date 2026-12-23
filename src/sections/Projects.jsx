@@ -56,7 +56,7 @@ function Project({ project }) {
                 aria-controls={storyId}
                 onClick={() => setOpen((v) => !v)}
               >
-                {open ? labels.readLess : labels.readMore}
+                <span className="disclosure-label">{open ? labels.readLess : labels.readMore}</span>
                 <span className="sign" aria-hidden="true">
                   {open ? '−' : '+'}
                 </span>
