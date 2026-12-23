@@ -1,0 +1,39 @@
+/* Design tokens from docs/DESIGN.md. Change a colour or font here and it changes everywhere. */
+:root {
+  /* Colour */
+  --cocoa: #3a2118;      /* hero and contact background, dark text on light */
+  --cocoa-2: #4a2c20;    /* secondary dark surface */
+  --ink: #2a1711;        /* body text on cream */
+  --paper: #f6eedc;      /* main background */
+  --paper-2: #fbf6ea;    /* raised surface */
+  --muted: #6b5246;      /* secondary text on cream */
+  --line: rgba(58, 33, 24, 0.16);
+  --line-dark: rgba(246, 238, 220, 0.2);
+  --cherry: #9b2f2b;     /* the one accent */
+  --butter: #f2d688;     /* sparingly */
+  --sage: #b9d4bf;       /* sparingly */
+  --sage-deep: #2f5d46;  /* text on sage */
+  --blush: #e9b8b0;      /* sparingly */
+  --on-dark: rgba(246, 238, 220, 0.86);
+  --on-dark-muted: rgba(246, 238, 220, 0.7);
+
+  /* Type */
+  --f-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-serif: 'Fraunces', Georgia, serif;
+  --f-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-script: 'Yellowtail', 'Brush Script MT', cursive;
+
+  /* Layout */
+  --wrap: 1180px;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --section-pad: clamp(64px, 10vw, 128px);
+
+  /* Shadows: only for the paper objects */
+  --shadow-paper: 0 22px 40px -18px rgba(0, 0, 0, 0.6);
+  --shadow-stamp: 0 10px 20px -12px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
