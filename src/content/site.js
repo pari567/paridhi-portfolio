@@ -15,17 +15,18 @@ export const site = {
     email: 'paridhibansal567@gmail.com',
     linkedin: 'https://www.linkedin.com/in/paridhibansal',
     github: 'https://github.com/pari567',
-    resume: '', // Add the new resume link here. Every Resume button stays hidden while this is empty.
+    // Every Resume button (nav, hero, contact) is hidden while this is empty.
+    resume: 'https://drive.google.com/file/d/13nVicQ-WqpPBbiZA3u4V0dgEW7ptGrTM/view?usp=drivesdk',
   },
 
   name: 'Paridhi Bansal',
 
   // Top navigation. `target` is the id of a section on the page.
   nav: [
-    { label: 'About', target: 'about' },
     { label: 'Experience', target: 'experience' },
     { label: 'Projects', target: 'projects' },
     { label: 'Built', target: 'built' },
+    { label: 'About', target: 'about' },
     { label: 'Skills', target: 'skills' },
     { label: 'Contact', target: 'contact' },
   ],
@@ -48,16 +49,26 @@ export const site = {
     photo: { src: '/photo.jpg', alt: 'Paridhi Bansal, smiling' },
   },
 
+  // Section titles. `accent` is the one word shown in script; it must appear in `text`.
   sections: {
-    projects: 'Projects',
-    caseStudies: 'Case studies',
-    experience: 'Experience',
-    built: "Things I've built",
-    about: 'About',
-    skills: 'Skills',
-    visitReport: 'Your visit, analyzed',
-    contact: "Let's talk",
+    glance: { text: 'At a glance', accent: 'glance' },
+    experience: { text: 'Work experience', accent: 'experience' },
+    projects: { text: 'Selected work', accent: 'work' },
+    caseStudies: { text: 'Case studies', accent: 'studies' },
+    built: { text: "Things I've built", accent: 'built' },
+    about: { text: 'About me', accent: 'me' },
+    skills: { text: 'Skills & tools', accent: 'tools' },
+    visitReport: { text: 'Your visit, analyzed', accent: 'analyzed' },
+    contact: { text: "Let's talk", accent: 'talk' },
   },
+
+  // "At a glance": the one row of ticket stubs after the hero. Exactly four. `source` is the stub.
+  glance: [
+    { number: '8,800+', label: 'newsletter subscribers I write for', source: 'The Review Course' },
+    { number: '8 a month', label: 'videos shipped through the pipeline I reworked', source: 'The Review Course' },
+    { number: '+10%', label: 'social engagement I helped grow', source: 'The Review Course' },
+    { number: '+25%', label: 'Instagram engagement, from a survey-led strategy', source: 'YumFuel' },
+  ],
 
   labels: {
     readMore: 'Read the full story',

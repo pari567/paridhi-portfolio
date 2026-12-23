@@ -1,6 +1,7 @@
 import { site } from './content/site.js'
 import Nav from './components/Nav.jsx'
 import Hero from './sections/Hero.jsx'
+import Glance from './sections/Glance.jsx'
 import Projects from './sections/Projects.jsx'
 import CaseStudies from './sections/CaseStudies.jsx'
 import Experience from './sections/Experience.jsx'
@@ -20,9 +21,10 @@ export default function App() {
       <Nav />
       <Hero />
       <main id="main" tabIndex={-1}>
+        <Glance />
+        <Experience />
         <Projects />
         <CaseStudies />
-        <Experience />
         <Built />
         <About />
         <Skills />

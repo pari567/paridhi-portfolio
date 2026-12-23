@@ -361,5 +361,6 @@ stay plain.
 | Things I've built | Things I've *built* |
 | About | About *me* |
 | Skills | Skills & *tools* |
+| Case studies (hidden until one is published) | Case *studies* |
 | Your visit, analyzed | Your visit, *analyzed* |
 | Contact | Let's *talk* |

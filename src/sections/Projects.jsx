@@ -81,7 +81,7 @@ function Project({ project }) {
 
 export default function Projects() {
   return (
-    <Section id="projects" title={site.sections.projects} tone="paper">
+    <Section id="projects" title={site.sections.projects} tone="cocoa">
       {site.projects.map((p) => (
         <Project key={p.id} project={p} />
       ))}

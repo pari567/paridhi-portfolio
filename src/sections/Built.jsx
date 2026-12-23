@@ -6,7 +6,7 @@ import ExternalLink from '../components/ExternalLink.jsx'
 export default function Built() {
   const { builds, thisWebsite, labels } = site
   return (
-    <Section id="built" title={site.sections.built} tone="paper">
+    <Section id="built" title={site.sections.built} tone="sage-soft">
       <div className="builds">
         {builds.map((b) => (
           <article key={b.id} className="build" aria-labelledby={`${b.id}-title`}>

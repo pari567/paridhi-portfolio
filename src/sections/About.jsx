@@ -6,7 +6,7 @@ export default function About() {
   const [lead, ...rest] = about.paragraphs
 
   return (
-    <Section id="about" title={site.sections.about} tone="paper-2">
+    <Section id="about" title={site.sections.about} tone="paper">
       <div className="about-grid">
         <div className="prose">
           <p className="about-lead">{lead}</p>

@@ -4,7 +4,7 @@ import Section from '../components/Section.jsx'
 export default function Skills() {
   const { skills, certifications, labels } = site
   return (
-    <Section id="skills" title={site.sections.skills} tone="paper">
+    <Section id="skills" title={site.sections.skills} tone="butter-soft">
       <div className="skill-groups">
         {skills.groups.map((g) => (
           <div key={g.name} className="skill-group">

@@ -30,7 +30,7 @@ export default function Experience() {
   }
 
   return (
-    <Section id="experience" title={site.sections.experience} tone="paper-2">
+    <Section id="experience" title={site.sections.experience} tone="paper">
       <div className="stamps" role="tablist" aria-label={labels.roles} onKeyDown={onKeyDown}>
         {jobs.map((j, i) => {
           const selected = i === active
@@ -66,7 +66,7 @@ export default function Experience() {
         })}
       </div>
 
-      <div id="role-panel" className="role-panel" role="tabpanel" aria-labelledby={`tab-${job.id}`} tabIndex={0}>
+      <div id="role-panel" className="role-panel role-card" role="tabpanel" aria-labelledby={`tab-${job.id}`} tabIndex={0}>
         <div>
           <p className="role-meta label">
             <span>{job.dates}</span>
@@ -85,14 +85,14 @@ export default function Experience() {
           </ul>
         </div>
         <div className="role-side">
-          <div>
-            <h4 className="label accent">{labels.takeaway}</h4>
+          <div className="takeaway-note">
+            <h4 className="label">{labels.takeaway}</h4>
             <p className="takeaway-quote">{job.takeaway}</p>
           </div>
           {job.tools.length > 0 && (
             <div>
               <h4 className="label muted">{labels.tools}</h4>
-              <Tools items={job.tools} label={labels.tools} />
+              <Tools items={job.tools} label={labels.tools} variant="chips" />
             </div>
           )}
         </div>
