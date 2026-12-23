@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .mcp.json
+
+# Private design reference, kept only on this Mac
+docs/reference/
