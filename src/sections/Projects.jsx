@@ -3,11 +3,20 @@ import { site } from '../content/site.js'
 import Section from '../components/Section.jsx'
 import Tools from '../components/Tools.jsx'
 import ExternalLink from '../components/ExternalLink.jsx'
+import { features } from '../config/features.js'
+import ShoppersChart from '../interactions/will-they-buy/ShoppersChart.jsx'
+import WillTheyBuy from '../interactions/will-they-buy/WillTheyBuy.jsx'
+
+// `chart` and `interaction` in site.js name one of these. Interactions follow their flag.
+const charts = { shoppers: ShoppersChart }
+const interactions = { willTheyBuy: WillTheyBuy }
 
 function Project({ project }) {
   const [open, setOpen] = useState(false)
   const { labels } = site
   const storyId = `${project.id}-story`
+  const Chart = charts[project.chart]
+  const Interaction = features[project.interaction] && interactions[project.interaction]
 
   return (
     <article className="project" aria-labelledby={`${project.id}-title`}>
@@ -29,6 +38,7 @@ function Project({ project }) {
               <p className="figure-label label">{project.figure.label}</p>
             </div>
           )}
+          {Chart && <Chart />}
         </div>
 
         <div>
@@ -75,6 +85,7 @@ function Project({ project }) {
           </div>
         </div>
       </div>
+      {Interaction && <Interaction />}
     </article>
   )
 }

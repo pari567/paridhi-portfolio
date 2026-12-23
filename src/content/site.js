@@ -104,9 +104,15 @@ export const site = {
           'Page value was the strongest predictor of a purchase.',
           'High exit and bounce rates pointed to no purchase.',
           'Returning visitors and November sessions were more likely to convert.',
+          'The model caught only about half of actual buyers.',
         ],
       },
       story: [
+        // Draft wording, waiting for Paridhi's approval (docs/CONTENT.md section 6).
+        {
+          heading: 'My part',
+          text: 'I built the data validation checks that run in the pipeline, wrote a class balance function with automated tests, made the SHAP plot easier to read and wrote its explanation, and contributed to the discussion of results.',
+        },
         {
           heading: 'What we did',
           text: 'Trained a random forest model on the public Online Shoppers Purchasing Intention dataset, then used SHAP to explain which behaviours pushed a session towards a purchase. We built the whole analysis as a reproducible pipeline with Docker, automated tests, and a separate Python package for our shared functions.',
@@ -119,7 +125,7 @@ export const site = {
       toolsLabel: 'Tools',
       tools: ['Python', 'scikit-learn', 'SHAP', 'pandas', 'pytest', 'Docker', 'Quarto'],
       link: { label: 'Code on GitHub', url: 'https://github.com/UBC-DSCI-310-2025W2/dsci-310-group-09' },
-      chart: null,
+      chart: 'shoppers',
       interaction: 'willTheyBuy',
     },
     {
@@ -179,6 +185,41 @@ export const site = {
       interaction: 'bankEmbeds',
     },
   ],
+
+  // Online Shoppers: chart and "Will they buy?". The numbers come from public/data (real model output,
+  // made by scripts/export_predictions.py). Only the words live here.
+  shoppers: {
+    chart: {
+      title: 'What moved the prediction most',
+      caption: 'Average size of each feature\'s push on the prediction (mean absolute SHAP value), from our random forest.',
+      show: 6,
+      highlight: 'PageValues',
+      featureLabels: {
+        PageValues: 'Page value',
+        ExitRates: 'Exit rate',
+        Month_Nov: 'November',
+        BounceRates: 'Bounce rate',
+        ProductRelated_Duration: 'Time on product pages',
+        ProductRelated: 'Product pages viewed',
+      },
+    },
+    widget: {
+      title: 'Will they buy?',
+      label: "Predictions from our team's random forest, for example shoppers.",
+      legend: "The shopper's behaviour",
+      pageValue: { label: 'Page value', hint: 'How much the pages they viewed tend to lead to a sale.' },
+      exitRate: { label: 'Exit rate', hint: 'How often those pages are the last one people see.' },
+      bounceRate: { label: 'Bounce rate', hint: 'How often people land there and leave straight away.' },
+      returning: 'Returning visitor',
+      november: 'November',
+      chance: 'Predicted chance of purchase',
+      honest: 'Worth knowing: the model caught only about half of actual buyers.',
+      honestCount: (caught, buyers) => `In our test data, that was ${caught} of ${buyers}.`,
+      note: 'Everything else about the shopper stays typical. With November off, the month is May, the most common one in the data. Exit rate never drops below bounce rate, as in almost all real sessions.',
+      // Must be values that exist in the grid file.
+      start: { returning: true, november: false, pageValue: 5, exitRate: 0.025, bounceRate: 0.005 },
+    },
+  },
 
   // Finished case studies only. A case study shows on the page only when status is 'published'.
   // Template for a new one:

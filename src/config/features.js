@@ -6,8 +6,8 @@ export const features = {
   splitFlapHero: true, // stage 2: hero word swap, v1 style (name kept from the original split-flap plan)
   postmarkStamps: true, // stage 3: the postmark's thud and paper shake (the swipe row works without it)
   visitReport: false, // stage 4: "Your visit, analyzed" receipt (section hidden while off)
-  chartDraw: false, // stage 5: project charts draw on scroll
-  willTheyBuy: false, // stage 6: purchase prediction widget
+  chartDraw: true, // stage 4: project charts draw on scroll (off: the charts are simply there)
+  willTheyBuy: true, // stage 4: purchase prediction widget, real model output
   sortTheInbox: true, // "Support or marketing?" popup game, opened from The Review Course card
   twoFormats: false, // stage 8: same story as article and infographic
   bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)

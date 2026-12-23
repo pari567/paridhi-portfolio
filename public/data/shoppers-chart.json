@@ -1,0 +1,43 @@
+{
+  "source": "Team random forest, DSCI 310 group 9",
+  "measure": "Mean absolute SHAP value on the test set, for the purchase class",
+  "sessions": 12330,
+  "testSessions": 2466,
+  "testBuyers": 382,
+  "buyersCaught": 193,
+  "buyerRecall": 0.5052,
+  "features": [
+    {
+      "name": "PageValues",
+      "value": 0.2343
+    },
+    {
+      "name": "ExitRates",
+      "value": 0.0423
+    },
+    {
+      "name": "Month_Nov",
+      "value": 0.0359
+    },
+    {
+      "name": "BounceRates",
+      "value": 0.0321
+    },
+    {
+      "name": "ProductRelated_Duration",
+      "value": 0.0316
+    },
+    {
+      "name": "ProductRelated",
+      "value": 0.024
+    },
+    {
+      "name": "Administrative_Duration",
+      "value": 0.0194
+    },
+    {
+      "name": "Month_May",
+      "value": 0.0155
+    }
+  ]
+}

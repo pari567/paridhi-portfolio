@@ -1,0 +1,28 @@
+.wtb-body {
+  display: grid; margin-top: 24px; gap: 20px clamp(24px, 5vw, 72px);
+  grid-template: "inputs result" auto "inputs honest" 1fr / minmax(0, 7fr) minmax(0, 5fr);
+}
+.wtb-inputs { grid-area: inputs; border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 18px; }
+.wtb-field { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+.wtb-field label { font-weight: 700; }
+.wtb-value { font-family: var(--f-mono); font-size: 15px; color: var(--butter); }
+.wtb-field input, .wtb-hint { grid-column: 1 / -1; }
+.wtb-field input { width: 100%; height: 44px; margin: 0; accent-color: var(--butter); cursor: pointer; }
+.wtb-hint { font-size: 15px; line-height: 1.4; color: var(--on-dark-muted); }
+.wtb-toggles { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.wtb-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.wtb-toggle input { width: 22px; height: 22px; margin: 0; accent-color: var(--butter); }
+.wtb-result { grid-area: result; }
+.wtb-chance {
+  display: block; margin-top: 6px;
+  font-family: var(--f-serif); font-variation-settings: "SOFT" 100; font-variant-numeric: tabular-nums;
+  font-weight: 700; font-size: clamp(64px, 8vw, 96px); line-height: 1; color: var(--butter);
+}
+.wtb-meter { margin-top: 16px; height: 14px; border-radius: 3px; background: var(--line-dark); overflow: hidden; }
+.wtb-meter span { display: block; height: 100%; background: var(--butter); transform-origin: 0 50%; transition: transform .3s var(--ease-out); }
+.wtb-honest { grid-area: honest; max-width: 44ch; }
+.wtb-note { margin-top: 24px; font-size: 15px; color: var(--on-dark-muted); max-width: 68ch; }
+@media (max-width: 820px) {
+  /* The answer stays above the sliders, so it is in view while they move. */
+  .wtb-body { grid-template: "result" "inputs" "honest" / minmax(0, 1fr); }
+}
