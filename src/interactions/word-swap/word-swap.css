@@ -1,0 +1,31 @@
+/* v1-style word swap (interaction 1). Only transform and opacity animate. */
+.swap-line { white-space: nowrap; }
+.swap-button { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 6px; }
+.swap-button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
+
+.slot {
+  display: inline-block; min-width: 2ch;
+  background: var(--butter); color: var(--cocoa);
+  padding: 0 .3em; border-radius: 4px;
+  font-style: italic;
+  transform: rotate(-1.5deg);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .2s;
+}
+.slot.is-leaving { transform: rotate(4deg) translateY(-6px) scale(.92); opacity: 0; }
+.swap-button:hover .slot { transform: rotate(0deg); }
+
+.swap-reveal {
+  margin-top: 10px;
+  font-family: var(--f-serif); font-style: italic; font-size: clamp(17px, 1.6vw, 20px);
+  color: var(--sage);
+}
+.swap-reveal:empty { margin-top: 0; }
+
+/* On phones the word sits on its own line, so a long word never reflows the page. */
+@media (max-width: 820px) {
+  .hero-question .swap-line { display: block; margin-top: .12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot { transition: none; }
+}

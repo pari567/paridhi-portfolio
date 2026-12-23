@@ -19,7 +19,7 @@ complete version.
 ```js
 // src/config/features.js (shape)
 export const features = {
-  splitFlapHero: true,      // 1
+  splitFlapHero: true,      // 1  (now the v1-style word swap; name kept)
   postmarkStamps: true,     // 2
   visitReport: true,        // 3
   chartDraw: true,          // 4
@@ -35,16 +35,22 @@ export const features = {
 
 ---
 
-## 1. Hero: split-flap word
-- "Why do people **click**?" The last word flips like a split-flap departure board through:
-  click → buy → come back → scroll past → (loop). Flip each character tile with a short vertical
-  fold; total change under 0.6s; pause ~2.5s between words.
-- The word is a button. Clicking or pressing Enter/Space stops the cycling and reveals, under
+## 1. Hero: word swap (v1 style)
+- Changed in December 2026: Paridhi tried a split-flap board and preferred v1's look, so this
+  follows `docs/reference/v1-prototype.html`. The flag keeps its old name, `splitFlapHero`.
+- "Why do people **click**?" The last word sits on a small butter chip (cocoa italic text,
+  tilted -1.5°) and swaps every ~2.2s through the list in `docs/CONTENT.md` section 3:
+  click → subscribe → come back → skip the email → buy → say yes → scroll past → (loop).
+  Each swap: the old word tips away (rotate 4°, up 6px, scale .92, fade, ~220ms), then the new
+  word lands with a small overshoot (~350ms). Pauses when the hero is off-screen.
+- The question stays a moderate size (about 30–42px), not a giant headline. On phones the
+  word sits on its own line so long words never reflow the page.
+- The word is a button. Clicking or pressing Enter/Space stops the swapping and reveals, under
   the question: **"You just did. Curiosity gap."** Clicking again resumes.
-- Screen readers: the question is read once with "click"; the cycling region is `aria-hidden`,
+- Screen readers: the question is read once with "click"; the changing word is `aria-hidden`,
   the reveal line is announced politely.
-- Reduced motion: no flipping. Word swaps instantly every few seconds, or stays on "click".
-- Off: static "Why do people click?"
+- Reduced motion: no tilt or fade. The word swaps instantly.
+- Off: static "Why do people click?" with "click" on the chip.
 
 ## 2. Experience: stamps and postmark
 - Selecting a stamp (click, tap, or arrow keys in a tablist) lands a red circular postmark on it
@@ -60,7 +66,7 @@ export const features = {
   collage element). When it scrolls into view it fills in line by line (each line ≤150ms, total
   under ~1.2s; reduced motion: all at once).
 - Lines:
-  - **First click**: the first thing the visitor clicked or tapped (e.g. "The split-flap word").
+  - **First click**: the first thing the visitor clicked or tapped (e.g. "The changing word in the hero").
   - **Scroll depth**: deepest point reached, as a percentage.
   - **Favourite project**: the project they spent longest looking at or interacted with most.
   - **Time on page**: rounded.

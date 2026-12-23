@@ -3,7 +3,7 @@ import { site } from '../content/site.js'
 import { features } from '../config/features.js'
 import Button from '../components/Button.jsx'
 import PhotoStamp from '../components/PhotoStamp.jsx'
-import SplitFlap from '../interactions/split-flap/SplitFlap.jsx'
+import WordSwap from '../interactions/word-swap/WordSwap.jsx'
 import usePhotoTilt from '../interactions/photo-tilt/usePhotoTilt.js'
 
 // Splits "A & B" so a line can only break right after the "&".
@@ -50,12 +50,12 @@ export default function Hero() {
             </p>
 
             {features.splitFlapHero ? (
-              <SplitFlap before={before} words={words} after={after} reveal={hero.reveal} />
+              <WordSwap before={before} words={words} after={after} reveal={hero.reveal} />
             ) : (
               <p className="hero-question">
                 {before}{' '}
-                <span className="flap-line">
-                  <span className="word">{words[0]}</span>
+                <span className="swap-line">
+                  <span className="slot">{words[0]}</span>
                   {after}
                 </span>
               </p>

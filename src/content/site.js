@@ -36,8 +36,12 @@ export const site = {
     name: ['Paridhi', 'Bansal'],
     role: 'Marketing Analytics & Consumer Insights',
     location: 'Vancouver, BC · Open to roles across Canada',
-    // The first word is shown when the split-flap interaction is off.
-    question: { before: 'Why do people', words: ['click', 'buy', 'come back', 'scroll past'], after: '?' },
+    // The first word is shown when the word swap is off (features.splitFlapHero).
+    question: {
+      before: 'Why do people',
+      words: ['click', 'subscribe', 'come back', 'skip the email', 'buy', 'say yes', 'scroll past'],
+      after: '?',
+    },
     reveal: 'You just did. Curiosity gap.',
     answer:
       'I find out. Psychology for the why, data for the how much. Then I help turn it into campaigns, content and reports a team can use.',

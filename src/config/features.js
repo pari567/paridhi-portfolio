@@ -3,7 +3,7 @@
 // Flags are turned on one at a time, in the build stage that adds the interaction.
 
 export const features = {
-  splitFlapHero: true, // stage 2: the last word of the hero question flips
+  splitFlapHero: true, // stage 2: hero word swap, v1 style (name kept from the original split-flap plan)
   postmarkStamps: false, // stage 3: postmark lands on a stamp with a thud
   visitReport: false, // stage 4: "Your visit, analyzed" receipt (section hidden while off)
   chartDraw: false, // stage 5: project charts draw on scroll
