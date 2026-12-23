@@ -4,12 +4,14 @@ import Section from '../components/Section.jsx'
 import Tools from '../components/Tools.jsx'
 import ExternalLink from '../components/ExternalLink.jsx'
 import { features } from '../config/features.js'
+import HeartstringsChart from '../interactions/two-formats/HeartstringsChart.jsx'
+import TwoFormats from '../interactions/two-formats/TwoFormats.jsx'
 import ShoppersChart from '../interactions/will-they-buy/ShoppersChart.jsx'
 import WillTheyBuy from '../interactions/will-they-buy/WillTheyBuy.jsx'
 
 // `chart` and `interaction` in site.js name one of these. Interactions follow their flag.
-const charts = { shoppers: ShoppersChart }
-const interactions = { willTheyBuy: WillTheyBuy }
+const charts = { shoppers: ShoppersChart, heartstrings: HeartstringsChart }
+const interactions = { willTheyBuy: WillTheyBuy, twoFormats: TwoFormats }
 
 function Project({ project }) {
   const [open, setOpen] = useState(false)

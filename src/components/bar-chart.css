@@ -9,6 +9,7 @@
 .bar-chart .bar { fill: #a3907f; }
 .bar-chart .bar.key { fill: var(--butter); }
 .bar-chart .spread line { stroke: var(--paper); stroke-width: 1.5; opacity: .75; }
+.bar-chart .spread .on-bar line { stroke: var(--cocoa); }
 .bar-chart .pen { fill: none; stroke: var(--butter); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .chart-caption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--on-dark-muted); max-width: 52ch; }
 

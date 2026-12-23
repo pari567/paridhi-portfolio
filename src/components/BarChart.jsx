@@ -45,9 +45,12 @@ export default function BarChart({ title, summary, caption, rows, min = 0, max, 
             <rect className={r.highlight ? 'bar key' : 'bar'} x="0" y={BAR_Y} width={`${pct(r.value)}%`} height={BAR_H} rx="2" />
             {r.sd && (
               <g className="spread">
-                <line x1={`${pct(r.value - r.sd)}%`} x2={`${pct(r.value + r.sd)}%`} y1={BAR_Y + BAR_H / 2} y2={BAR_Y + BAR_H / 2} />
-                {[r.value - r.sd, r.value + r.sd].map((v) => (
-                  <line key={v} x1={`${pct(v)}%`} x2={`${pct(v)}%`} y1={BAR_Y + 2} y2={BAR_Y + BAR_H - 2} />
+                {/* Dark over the bar, light beyond it, so both halves show. */}
+                {[r.value - r.sd, r.value + r.sd].map((end, side) => (
+                  <g key={end} className={side ? '' : 'on-bar'}>
+                    <line x1={`${pct(r.value)}%`} x2={`${pct(end)}%`} y1={BAR_Y + BAR_H / 2} y2={BAR_Y + BAR_H / 2} />
+                    <line x1={`${pct(end)}%`} x2={`${pct(end)}%`} y1={BAR_Y + 2} y2={BAR_Y + BAR_H - 2} />
+                  </g>
                 ))}
               </g>
             )}

@@ -9,7 +9,7 @@ export const features = {
   chartDraw: true, // stage 4: project charts draw on scroll (off: the charts are simply there)
   willTheyBuy: true, // stage 4: purchase prediction widget, real model output
   sortTheInbox: true, // "Support or marketing?" popup game, opened from The Review Course card
-  twoFormats: false, // stage 8: same story as article and infographic
+  twoFormats: true, // stage 4: same story as article and infographic
   bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)
   blushBlob: false, // stage 10: blob in the Blush card
   smallTouches: true, // on since stage 2 for the hero: photo tilt, stamp-press buttons (card expand comes in stage 11)

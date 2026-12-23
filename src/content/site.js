@@ -134,7 +134,7 @@ export const site = {
       category: 'Behavioural research',
       context: ['PSYC 217 Research Methods, UBC (A+)', 'September to December 2023', 'Team project'],
       question: 'Does the format of a news story change how it makes people feel?',
-      figure: { value: '3.20 vs 2.67', label: 'average distress, infographic vs article' },
+      figure: null, // the chart shows both numbers
       result: {
         heading: 'What we found',
         text: "The infographic group reported higher average distress (3.20) than the article group (2.67). With a sample this small, it's a signal, not proof.",
@@ -153,7 +153,7 @@ export const site = {
       toolsLabel: 'Skills',
       tools: ['Experiment design', 'Survey design', 'Research ethics', 'Presenting findings'],
       link: null,
-      chart: null,
+      chart: 'heartstrings',
       interaction: 'twoFormats',
     },
     {
@@ -218,6 +218,65 @@ export const site = {
       note: 'Everything else about the shopper stays typical. With November off, the month is May, the most common one in the data. Exit rate never drops below bounce rate, as in almost all real sessions.',
       // Must be values that exist in the grid file.
       start: { returning: true, november: false, pageValue: 5, exitRate: 0.025, bounceRate: 0.005 },
+    },
+  },
+
+  // Heartstrings: chart (numbers from our poster, docs/CONTENT.md section 6) and "Same story, two formats".
+  heartstrings: {
+    chart: {
+      title: 'Average distress, 1 to 5 scale',
+      summary:
+        'Average personal distress on a 1 to 5 scale, 17 people. Infographic group 3.20, standard deviation 0.82. Article group 2.67, standard deviation 0.83.',
+      caption: 'Small sample: a signal, not proof. n = 17. Thin lines show ±1 SD (0.82 and 0.83).',
+      min: 1,
+      max: 5,
+      ticks: [1, 2, 3, 4, 5],
+      rows: [
+        { id: 'infographic', label: 'Infographic', value: 3.2, sd: 0.82, display: '3.20', highlight: true },
+        { id: 'article', label: 'Article', value: 2.67, sd: 0.83, display: '2.67' },
+      ],
+    },
+    // The story is fictional. Draft, waiting for Paridhi's approval.
+    twoFormats: {
+      title: 'Same story, two formats',
+      label: 'A short example written for this site.',
+      legend: 'Story format',
+      formats: [
+        { id: 'article', label: 'Article' },
+        { id: 'infographic', label: 'Infographic' },
+      ],
+      article: {
+        headline: 'Brindle Bay library will stay open until 9 p.m.',
+        paragraphs: [
+          'The Brindle Bay library will stay open until 9 p.m. on weekdays this spring, three hours later than before.',
+          'Staff tried the longer hours for six weeks. In that time, evening visits rose from 40 a day to 95. Most people came to study or to use the free wifi.',
+          'The library also added 12 desks and a tea cart by the front door. The new hours start on March 3. Anyone with a library card can book a desk online.',
+        ],
+      },
+      infographic: {
+        headline: 'Brindle Bay library: open late',
+        hours: { label: 'Weekdays until', value: '9 p.m.', note: 'Three hours later than before, this spring' },
+        visits: {
+          label: 'Evening visits a day',
+          bars: [
+            { label: 'Before', value: 40 },
+            { label: 'Trial', value: 95 },
+          ],
+          note: 'Six-week trial. Most came to study or use the free wifi.',
+        },
+        facts: [
+          { value: '12 desks', label: 'added, plus a tea cart' },
+          { value: 'March 3', label: 'new hours start' },
+          { value: 'Online', label: 'desk booking with a library card' },
+        ],
+      },
+      prompt: 'The facts are the same. Does it feel different?',
+      reveal: 'See the result',
+      result: {
+        heading: 'What our study found',
+        numbers: '3.20 vs 2.67',
+        text: 'With a real news story, the infographic group reported higher average distress (3.20 out of 5) than the article group (2.67). Only 17 people, so it is a signal, not proof.',
+      },
     },
   },
 
