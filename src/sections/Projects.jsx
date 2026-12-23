@@ -4,6 +4,7 @@ import Section from '../components/Section.jsx'
 import Tools from '../components/Tools.jsx'
 import ExternalLink from '../components/ExternalLink.jsx'
 import { features } from '../config/features.js'
+import BankDashboards from '../interactions/bank-dashboards/BankDashboards.jsx'
 import HeartstringsChart from '../interactions/two-formats/HeartstringsChart.jsx'
 import TwoFormats from '../interactions/two-formats/TwoFormats.jsx'
 import ShoppersChart from '../interactions/will-they-buy/ShoppersChart.jsx'
@@ -11,7 +12,7 @@ import WillTheyBuy from '../interactions/will-they-buy/WillTheyBuy.jsx'
 
 // `chart` and `interaction` in site.js name one of these. Interactions follow their flag.
 const charts = { shoppers: ShoppersChart, heartstrings: HeartstringsChart }
-const interactions = { willTheyBuy: WillTheyBuy, twoFormats: TwoFormats }
+const interactions = { willTheyBuy: WillTheyBuy, twoFormats: TwoFormats, bankEmbeds: BankDashboards }
 
 function Project({ project }) {
   const [open, setOpen] = useState(false)
@@ -47,6 +48,7 @@ function Project({ project }) {
           {/* The result is always visible: no click needed. */}
           <div className="project-result">
             <h4 className="label accent">{project.result.heading}</h4>
+            {project.result.key && <p className="key-finding">{project.result.key}</p>}
             {project.result.text && <p>{project.result.text}</p>}
             {project.result.bullets.length > 0 && (
               <ul className="bullets">

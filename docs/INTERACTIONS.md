@@ -26,7 +26,7 @@ export const features = {
   willTheyBuy: true,        // 5
   sortTheInbox: true,       // 6
   twoFormats: true,         // 7
-  bankEmbeds: false,        // 8  (on when the files exist)
+  bankEmbeds: true,         // 8
   blushBlob: true,          // 9
   smallTouches: true,       // photo tilt, stamp-press buttons, card expand animation
   postmarkSound: false,     // optional thud sound for 2, off by default
@@ -92,11 +92,9 @@ export const features = {
   key finding gets a pen-mark highlight (a butter highlighter stroke behind the words, or a red
   circle around the key bar).
 - **Only data Paridhi provides.** Available now:
-  - Heartstrings: average distress, infographic 3.20 vs article 2.67, n = 17 analysed.
-    Scale range is not in the content file: ask before drawing an axis maximum.
-  - Online Shoppers: needs real values from the team repo (feature importance / SHAP and recall).
-    Get them in stage 6 or ask. Until then show the findings as text only.
-  - Bank: real charts arrive in stage 8.
+  - Heartstrings: average distress, infographic 3.20 vs article 2.67, n = 17 analysed, 1 to 5 scale.
+  - Online Shoppers: mean |SHAP| values in `public/data/shoppers-chart.json`.
+  - Bank: Paridhi's own charts (interaction 8).
 - The result text is always visible without animation or clicks.
 - Reduced motion: charts render complete, highlight shown.
 
@@ -113,6 +111,8 @@ export const features = {
   page: "Simplified demo. Not the real model."
 - Also show honestly: the model caught only about half of actual buyers.
 - Keyboard: inputs are native range inputs and toggles with labels.
+- Built in stage 4 with real model output (`scripts/export_predictions.py`). It uses the version of
+  the data the team report describes (recall 0.51), before duplicate sessions were removed.
 
 ## 6. Sort the inbox: "Support or marketing?"
 - Changed in December 2026: this popup game replaces the "can you spot the buyer?" ranking strip.
@@ -156,7 +156,10 @@ export const features = {
 - Embed Paridhi's real interactive Altair/Vega-Lite charts when she provides the files
   (Altair `chart.to_json()` specs in `public/data/bank/`). Load `vega-embed` lazily when the
   section is near the viewport. Theme the charts with our tokens.
-- Until the files exist: flag off, show the project as text.
+- Built in stage 4. The files are Paridhi's originals and are never edited: fonts and neutral
+  colours come from a Vega-Lite config, and the data colours stay as she set them.
+- A dropdown above each chart does the same as clicking or dragging, for keyboard and touch.
+- Off: the project shows as text.
 
 ## 9. Blush: the blob
 - In the Blush card in "Things I've built" only. A small SVG blob that blinks every few seconds

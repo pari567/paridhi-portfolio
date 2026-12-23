@@ -10,7 +10,7 @@ export const features = {
   willTheyBuy: true, // stage 4: purchase prediction widget, real model output
   sortTheInbox: true, // "Support or marketing?" popup game, opened from The Review Course card
   twoFormats: true, // stage 4: same story as article and infographic
-  bankEmbeds: false, // stage 9: real bank dashboards (needs the chart files)
+  bankEmbeds: true, // stage 4: Paridhi's real bank dashboards, loaded only when nearby
   blushBlob: false, // stage 10: blob in the Blush card
   smallTouches: true, // on since stage 2 for the hero: photo tilt, stamp-press buttons (card expand comes in stage 11)
   postmarkSound: false, // optional thud sound, stays off by default

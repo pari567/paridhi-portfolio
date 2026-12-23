@@ -12,7 +12,10 @@
   "dependencies": {
     "framer-motion": "^12.38.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "vega": "^6.4.3",
+    "vega-embed": "^8.0.0",
+    "vega-lite": "^6.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -305,6 +305,7 @@ section[id] { scroll-margin-top: 88px; }
 .figure-label { margin-top: 6px; color: var(--muted); }
 .project-result h4, .story h4, .case-study h4 { margin-bottom: 8px; }
 .project-result p { font-size: 18px; }
+.project-result .key-finding { margin-bottom: 18px; font-family: var(--f-serif); font-variation-settings: "SOFT" 100; font-weight: 700; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--butter); }
 .bullets { display: grid; gap: 10px; }
 .bullets li { position: relative; padding-left: 22px; }
 .bullets li::before {

@@ -164,9 +164,16 @@ export const site = {
       question: "What makes someone say yes to a bank's phone campaign?",
       figure: { value: '41,188', label: 'bank campaign records turned into dashboards with my team' },
       result: {
-        heading: 'Result',
-        text: 'People can explore for themselves how age, education, marital status and the economy relate to sign-ups.',
-        bullets: [],
+        heading: 'What we found',
+        key: 'The youngest and oldest clients were the most likely to say yes.',
+        text: '',
+        // Two of these are shorter than docs/CONTENT.md, to match the chart data. Paridhi to confirm.
+        bullets: [
+          'Age showed a U-shape: the youngest (18 to 25) and oldest (65+) groups had the highest subscription rates.',
+          'Single clients subscribed more often than married clients at most education levels, and university-educated clients more often than those with basic education.',
+          'Subscriptions clustered when interest rates were low.',
+          'Loan status made little difference (subscription rates from 10.7% to 11.7%).',
+        ],
       },
       story: [
         {
@@ -176,6 +183,10 @@ export const site = {
         {
           heading: 'My part',
           text: 'The demographic and financial views. I built a linked heatmap of education and marital status, an age-group chart, and a scatter plot of economic indicators you can filter by dragging.',
+        },
+        {
+          heading: 'Result',
+          text: 'People can explore for themselves how age, education, marital status and the economy relate to sign-ups.',
         },
       ],
       toolsLabel: 'Tools',
@@ -278,6 +289,64 @@ export const site = {
         text: 'With a real news story, the infographic group reported higher average distress (3.20 out of 5) than the article group (2.67). Only 17 people, so it is a signal, not proof.',
       },
     },
+  },
+
+  // Bank dashboards: Paridhi's own Vega-Lite charts, in public/data/bank. Only the words around them live here.
+  // `picker` repeats the chart's click or drag as a dropdown; its names must match the chart file.
+  bank: {
+    title: 'Explore my two dashboards',
+    hint: 'Click a cell or drag on the chart to explore.',
+    labels: { loading: 'Loading the chart…', failed: 'The chart did not load. The findings are written above.' },
+    charts: [
+      {
+        id: 'demographics',
+        title: 'Education, marital status and age',
+        summary:
+          'Heatmap of subscription rate by education and marital status, bar chart of subscription rate by age group, and stacked bars of outcome by education.',
+        spec: '/data/bank/view1-demographics.json',
+        height: 976,
+        picker: {
+          label: 'Highlight an education level',
+          store: 'param_2_store',
+          unit: 'view_3',
+          fields: [{ type: 'E', field: 'education_clean' }],
+          options: [
+            { label: 'All', values: null },
+            { label: 'Illiterate', values: ['Illiterate'] },
+            { label: 'Basic (4y)', values: ['Basic (4y)'] },
+            { label: 'Basic (6y)', values: ['Basic (6y)'] },
+            { label: 'Basic (9y)', values: ['Basic (9y)'] },
+            { label: 'High School', values: ['High School'] },
+            { label: 'Professional', values: ['Professional'] },
+            { label: 'University', values: ['University'] },
+            { label: 'Unknown', values: ['Unknown'] },
+          ],
+        },
+      },
+      {
+        id: 'financial',
+        title: 'Interest rates, employment and loans',
+        summary:
+          'Scatter plot of clients by Euribor rate and employment variation rate, bar chart of subscription rate by loan status, and a count of outcomes for the selected clients.',
+        spec: '/data/bank/view2-financial.json',
+        height: 650,
+        start: { loan_filter: null },
+        picker: {
+          label: 'Select by interest rate',
+          store: 'param_1_store',
+          unit: 'view_2',
+          fields: [
+            { type: 'R', field: 'euribor3m', channel: 'x' },
+            { type: 'R', field: 'emp_var_rate', channel: 'y' },
+          ],
+          options: [
+            { label: 'All', values: null },
+            { label: 'Under 2%', values: [[0, 2], [-4, 2]] },
+            { label: '2% and over', values: [[2, 6], [-4, 2]] },
+          ],
+        },
+      },
+    ],
   },
 
   // Finished case studies only. A case study shows on the page only when status is 'published'.

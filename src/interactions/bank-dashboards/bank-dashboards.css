@@ -1,0 +1,19 @@
+.bank-dashboard { margin-top: 28px; }
+.bank-dashboard h5 { margin: 0; font-size: 18px; font-weight: 700; }
+.bank-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; color: var(--on-dark-muted); }
+.bank select {
+  min-height: 44px; padding: 0 12px; border: 1.5px solid var(--line-dark); border-radius: 6px;
+  background: var(--cocoa-2); color: var(--paper); font: inherit; font-size: 16px;
+}
+.bank-scroll {
+  position: relative; margin-top: 14px; padding: 16px; min-height: calc(var(--chart-h) * 1px + 32px);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  background: var(--paper-2); color: var(--ink); border-radius: 4px;
+}
+.bank-status { position: absolute; inset: 0 auto auto 0; padding: 20px; color: var(--muted); }
+/* Sets the chart's width free, so it keeps its real size and the box scrolls. */
+.bank-scroll .vega-embed { display: block; width: max-content; margin-inline: auto; padding: 0; }
+.bank-scroll .vega-bindings { margin-top: 12px; }
+.bank-scroll .vega-bind label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bank-scroll select { background: var(--paper); color: var(--ink); border-color: var(--line); }
+#vg-tooltip-element { font-family: var(--f-body); font-size: 14px; color: var(--ink); background: var(--paper-2); border-color: var(--line); }
