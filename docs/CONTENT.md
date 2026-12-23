@@ -26,7 +26,7 @@ Last updated: December 20, 2026
 - Email: paridhibansal567@gmail.com
 - LinkedIn: https://www.linkedin.com/in/paridhibansal
 - GitHub: https://github.com/pari567
-- Resume: new version coming. Don't reuse the old Google Drive link.
+- Resume: https://drive.google.com/file/d/13nVicQ-WqpPBbiZA3u4V0dgEW7ptGrTM/view?usp=drivesdk
 
 ## 2. How the writing should sound
 
@@ -299,6 +299,16 @@ I'd do next.
 | +25% | Instagram engagement at YumFuel, from a survey-led strategy |
 | 100+ | workshop participants at Curiouser.AI |
 
+**Used in "At a glance"** (the ticket row after the hero; nowhere else). Number, label, and the
+stub that names where it comes from:
+
+| Number | Label | Stub |
+|---|---|---|
+| 8,800+ | newsletter subscribers I write for | The Review Course |
+| 8 a month | videos shipped through the pipeline I reworked | The Review Course |
+| +10% | social engagement I helped grow | The Review Course |
+| +25% | Instagram engagement, from a survey-led strategy | YumFuel |
+
 ## 12. Leadership and volunteering
 
 - **Head of Editorial Board**, The Shriram Millennium School, 2021 to 2022. Led a 20-member team across writing, design and publishing, and started the school's first student-run Instagram account.
@@ -334,7 +344,22 @@ I'd do next.
 
 ## 16. Still to come from me
 
-- New resume link
 - My exact part in the purchase prediction project
 - One specific finding from the bank dashboards
 - Screenshots of Thread, Blush and the dashboards, and a photo of me
+
+## 17. Section titles
+
+Each title is Fraunces with one accent word in script (the word in *italics* here). Nav labels
+stay plain.
+
+| Section | Title |
+|---|---|
+| At a glance | At a *glance* |
+| Experience | Work *experience* |
+| Projects | Selected *work* |
+| Things I've built | Things I've *built* |
+| About | About *me* |
+| Skills | Skills & *tools* |
+| Your visit, analyzed | Your visit, *analyzed* |
+| Contact | Let's *talk* |

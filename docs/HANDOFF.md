@@ -24,6 +24,12 @@ the more expressive way to see the same person. It must never feel irritating or
    Personality comes from type, one collage object per section, and meaningful interactions tied
    to her real work (split-flap curiosity gap, postmark, will-they-buy, inbox sort, two formats).
 
+6. **Revision (December 2026)**: after seeing stage 1, Paridhi wanted more of v1's personality back,
+   done in a refined, editorial way: soft sage and butter section bands, Projects on cocoa, a small
+   script accent word in every section title (replacing the "script exactly once" rule), one
+   "At a glance" row of four ticket stubs after the hero, Experience moved before Projects and
+   styled closely after v1 (role card with offset shadow, takeaway note on sage, tool chips).
+
 ## Positioning decisions
 - Lead role: **Marketing Analytics & Consumer Insights**. UX research is background, not headline.
   Don't present her mainly as a lifecycle/CRM marketer.
@@ -40,7 +46,6 @@ the more expressive way to see the same person. It must never feel irritating or
 - The old three.js / physics experiment.
 
 ## Open items (ask Paridhi, never fill in)
-- Resume link
 - Her exact part in the purchase prediction project
 - One specific finding from the bank dashboards, plus the chart files
 - Screenshots: Thread, Blush, the dashboard (dummy data)
