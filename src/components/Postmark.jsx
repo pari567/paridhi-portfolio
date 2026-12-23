@@ -1,6 +1,5 @@
 // The red circular postmark that sits on the selected experience stamp.
-// `center` is the word across the middle (the initials unless something else is given).
-export default function Postmark({ id, place, center = 'PB' }) {
+export default function Postmark({ id, place }) {
   const pathId = `postmark-path-${id}`
   return (
     <svg className="postmark" viewBox="0 0 100 100" aria-hidden="true">
@@ -15,8 +14,8 @@ export default function Postmark({ id, place, center = 'PB' }) {
       <text fontFamily="DM Mono, monospace" fontSize="10" letterSpacing="2" fill="var(--cherry)" stroke="var(--paper)" strokeWidth="2.5" paintOrder="stroke" strokeLinejoin="round">
         <textPath href={`#${pathId}`}>{`${place.toUpperCase()} · ${place.toUpperCase()} ·`}</textPath>
       </text>
-      <text x="50" y="55" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={center.length > 2 ? 12 : 15} fill="var(--cherry)" stroke="var(--paper)" strokeWidth="2.5" paintOrder="stroke">
-        {center}
+      <text x="50" y="55" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="15" fill="var(--cherry)" stroke="var(--paper)" strokeWidth="2.5" paintOrder="stroke">
+        PB
       </text>
     </svg>
   )

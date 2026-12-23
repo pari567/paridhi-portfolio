@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../../content/site.js'
-import Postmark from '../../components/Postmark.jsx'
+import StampIcon from '../../components/StampIcon.jsx'
+import BigPostmark from './BigPostmark.jsx'
 import useReducedMotion from '../useReducedMotion.js'
 
-const PLACE_MS = 460 // land, stamp and slide into the tray
+const PLACE_MS = 470 // land, stamp and slide into the tray
 const MAX_TILT = 9 // degrees, while dragging
-const IN_TRAY = 'scale(.5)' // envelopes shrink to fit over a tray
+const LANDED = 0.62 // envelopes shrink to about the width of a tray
 
 function shuffle(list) {
   const out = [...list]
@@ -17,6 +18,15 @@ function shuffle(list) {
 }
 
 const contains = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+
+// A drawn tick or cross. The two picks beside it already say the same thing in words.
+function Mark({ right }) {
+  return (
+    <svg className="inbox-mark" data-right={right} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={right ? 'M4 13l5.5 6L20 5' : 'M5 5l14 14M19 5 5 19'} />
+    </svg>
+  )
+}
 
 export default function InboxGame({ onReplay, onClose }) {
   const { inbox } = site
@@ -49,8 +59,9 @@ export default function InboxGame({ onReplay, onClose }) {
     const stack = el.parentElement.getBoundingClientRect()
     const tray = trayRefs.current[placing].getBoundingClientRect()
     const dx = tray.left + tray.width / 2 - (stack.left + stack.width / 2)
-    const dy = tray.top - 14 - (stack.top + stack.height / 2) // high enough that the tray never hides the postmark
-    const at = (y = 0, scale = IN_TRAY) => `translate(${dx}px, ${dy + y}px) ${scale}`
+    const dy = tray.top - 16 - (stack.top + stack.height / 2) // high enough that the tray never hides the postmark
+    const size = Math.min(LANDED, (tray.width * 1.04) / stack.width)
+    const at = (y = 0, press = 1) => `translate(${dx}px, ${dy + y}px) scale(${size * press})`
     const finish = () => {
       setAnswers((a) => [...a, placing])
       setPlacing(null)
@@ -66,21 +77,27 @@ export default function InboxGame({ onReplay, onClose }) {
     const slide = el.animate(
       [
         { transform: from, opacity: 1, easing: 'cubic-bezier(.2,.8,.2,1)' },
-        { transform: at(), opacity: 1, offset: 0.3 },
-        { transform: at(4, 'scale(.48)'), opacity: 1, offset: 0.42 },
-        { transform: at(), opacity: 1, offset: 0.52 },
-        { transform: at(), opacity: 1, offset: 0.68, easing: 'ease-in' },
-        { transform: at(tray.height * 0.8), opacity: 0 },
+        { transform: at(), opacity: 1, offset: 0.24 },
+        { transform: at(), opacity: 1, offset: 0.38 },
+        { transform: at(5, 0.95), opacity: 1, offset: 0.46 }, // the thud
+        { transform: at(), opacity: 1, offset: 0.56 },
+        { transform: at(), opacity: 1, offset: 0.78, easing: 'ease-in' },
+        { transform: at(tray.height * 0.75), opacity: 0 },
       ],
       { duration: PLACE_MS, fill: 'forwards' },
     )
-    el.querySelector('.postmark').animate(
+    el.querySelector('.big-postmark').animate(
       [
-        { transform: 'rotate(-20deg) scale(1.4)', opacity: 0 },
-        { transform: 'rotate(-14deg) scale(.95)', opacity: 1, offset: 0.7 },
-        { transform: 'rotate(-14deg) scale(1)', opacity: 0.95 },
+        { transform: 'rotate(-20deg) scale(1.9)', opacity: 0 },
+        { transform: 'rotate(-10deg) scale(.94)', opacity: 1, offset: 0.7 },
+        { transform: 'rotate(-10deg) scale(1)', opacity: 1 },
       ],
-      { duration: 120, delay: PLACE_MS * 0.26, fill: 'both' },
+      { duration: PLACE_MS * 0.28, delay: PLACE_MS * 0.22, fill: 'both', easing: 'ease-in' },
+    )
+    // The tray gives a little under the thud.
+    trayRefs.current[placing].animate(
+      [{ transform: 'none' }, { transform: 'translateY(4px)', offset: 0.4 }, { transform: 'none' }],
+      { duration: PLACE_MS * 0.3, delay: PLACE_MS * 0.42 },
     )
     slide.onfinish = finish
     return () => {
@@ -114,7 +131,9 @@ export default function InboxGame({ onReplay, onClose }) {
     const wanted = Math.max(-MAX_TILT, Math.min(MAX_TILT, (d.x - d.lastX) * 0.7))
     d.tilt += (wanted - d.tilt) * 0.2
     d.lastX = d.x
-    const tilt = reduced ? '' : ` rotate(${d.tilt.toFixed(2)}deg)`
+    // Shrink towards tray size over a tray, so it is clear which one it will drop into.
+    d.size += ((d.over ? 0.7 : 1.03) - d.size) * 0.25
+    const tilt = reduced ? '' : ` rotate(${d.tilt.toFixed(2)}deg) scale(${d.size.toFixed(3)})`
     topRef.current.style.transform = `translate(${d.x - d.startX}px, ${d.y - d.startY}px)${tilt}`
     d.frame = requestAnimationFrame(paint)
   }
@@ -124,7 +143,7 @@ export default function InboxGame({ onReplay, onClose }) {
   const onPointerDown = (e) => {
     if (placing || drag.current || e.button !== 0 || e.target.closest('button')) return
     e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, lastX: e.clientX, tilt: 0 }
+    drag.current = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, lastX: e.clientX, tilt: 0, size: 1, over: null }
     drag.current.frame = requestAnimationFrame(paint)
     setDragging(true)
   }
@@ -134,7 +153,8 @@ export default function InboxGame({ onReplay, onClose }) {
     if (!d || d.id !== e.pointerId) return
     d.x = e.clientX
     d.y = e.clientY
-    setOver(trayAt(e.clientX, e.clientY))
+    d.over = trayAt(e.clientX, e.clientY)
+    setOver(d.over)
   }
 
   const endDrag = (e, dropped) => {
@@ -164,7 +184,15 @@ export default function InboxGame({ onReplay, onClose }) {
     place(tray.id)
   }
 
+  // My answers and the visitor's, as small stamps.
+  const tag = (id) => (
+    <span className="stamp-label" data-tray={id}>
+      <span>{labelOf(id)}</span>
+    </span>
+  )
+
   const score = answers.filter((a, i) => a === emails[i].tray).length
+  const scoreLine = `${score}/${total}. ${inbox.scores.find((s) => score >= s.min).text}`
 
   return (
     <div className="inbox-game" data-busy={dragging || placing !== null}>
@@ -175,7 +203,8 @@ export default function InboxGame({ onReplay, onClose }) {
       {done ? (
         <div className="inbox-end">
           <p className="inbox-score" ref={scoreRef} tabIndex={-1}>
-            {score}/{total}. {inbox.scores.find((s) => score >= s.min).text}
+            <span className="sr-only">{scoreLine}</span>
+            <BigPostmark id="score" text={scoreLine} wide />
           </p>
           <h3 className="label muted">{inbox.mySort}</h3>
           <ul className="inbox-reasons">
@@ -183,18 +212,23 @@ export default function InboxGame({ onReplay, onClose }) {
               const answer = answers[emails.findIndex((e) => e.id === email.id)]
               return (
                 <li key={email.id}>
-                  <span className="inbox-tag label" data-tray={email.tray}>
-                    {labelOf(email.tray)}
-                  </span>
                   <div>
                     <p className="inbox-quote">{email.text}</p>
                     <p>{email.reason}</p>
-                    {answer !== email.tray && (
-                      <p className="inbox-yours">
-                        {inbox.youSaid} {labelOf(answer)}
-                      </p>
-                    )}
                   </div>
+                  <dl className="inbox-picks">
+                    <div>
+                      <dt className="label">{inbox.you}</dt>
+                      <dd>
+                        {tag(answer)}
+                        <Mark right={answer === email.tray} />
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="label">{inbox.me}</dt>
+                      <dd>{tag(email.tray)}</dd>
+                    </div>
+                  </dl>
                 </li>
               )
             })}
@@ -242,9 +276,14 @@ export default function InboxGame({ onReplay, onClose }) {
                     onPointerCancel: (e) => endDrag(e, false),
                   })}
                 >
-                  <svg className="envelope-flap" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 0 50 19 100 0" fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-                  </svg>
+                  <div className="envelope-top">
+                    <p className="envelope-from">{inbox.from}</p>
+                    <span className="envelope-stamp" aria-hidden="true">
+                      <span>
+                        <StampIcon name="chat" />
+                      </span>
+                    </span>
+                  </div>
                   <p className="envelope-text">{email.text}</p>
                   <div className="envelope-buttons">
                     {inbox.trays.map((t) => (
@@ -253,7 +292,7 @@ export default function InboxGame({ onReplay, onClose }) {
                       </button>
                     ))}
                   </div>
-                  {top && placing && <Postmark id="inbox" place={labelOf(placing)} center={labelOf(placing).toUpperCase()} />}
+                  {top && placing && <BigPostmark id="inbox" text={labelOf(placing)} />}
                 </div>
               )
             })}
@@ -270,11 +309,15 @@ export default function InboxGame({ onReplay, onClose }) {
                 data-tray={t.id}
                 data-over={over === t.id}
               >
-                {/* One paper edge for each envelope already inside. */}
+                {/* The top edge of each envelope already inside. */}
                 <div className="tray-mail">
-                  {answers.map((a, i) => a === t.id && <span key={i} />)}
+                  {answers
+                    .filter((a) => a === t.id)
+                    .map((_, i) => (
+                      <span key={i} data-n={i} />
+                    ))}
                 </div>
-                <div className="tray-front">{t.label}</div>
+                <div className="tray-front">{tag(t.id)}</div>
               </div>
             ))}
           </div>

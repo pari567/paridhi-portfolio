@@ -376,6 +376,8 @@ Approved by Paridhi. The emails are fictional.
 
 **Label:** Fictional emails. My real inbox stays private.
 
+**On every envelope:** From: a customer
+
 | Email | Tray | Why |
 |---|---|---|
 | My login isn't working and my course starts tomorrow. | Support | Urgent and personal. Fix it fast. |

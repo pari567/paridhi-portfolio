@@ -119,17 +119,24 @@ export const features = {
 - Entry: a small button in The Review Course card, "Try it: support or marketing?", opens a popup.
   It is an accessible dialog: focus stays inside, Esc and a close button close it, and focus
   returns to the button. Label inside: "Fictional emails. My real inbox stays private."
-- Five fictional emails appear as envelopes in a stack, in a new random order each time. Two mail
-  trays sit at the bottom: SUPPORT and MARKETING.
+- The popup is 640px wide on desktop and a full-screen sheet on phones.
+- Five fictional emails appear as real-looking mail in a new random order each time: an airmail edge,
+  a "From: a customer" line, a tiny stamp in the corner and the email text as the subject. The rest of
+  the stack shows behind and gets thinner as you sort. The stamp is the same on every envelope, so it
+  never hints at the answer.
+- Two mail trays sit at the bottom, SUPPORT and MARKETING, with a back wall, a front lip and labels
+  styled like stamps. The edges of sorted envelopes peek out and the pile grows.
 - Drag the top envelope into a tray (Pointer Events, so mouse and touch both work). While dragged it
   lifts (shadow) and tilts slightly with its speed. The tray under it highlights and its edge lifts.
+  Over a tray the envelope shrinks towards tray size, so it is clear which one it will drop into.
   Dropped anywhere else, it goes back to the stack.
-- On drop the envelope lands with a quick thud and a red postmark reading SUPPORT or MARKETING, then
-  slides into the tray. Under 0.5s in total. A counter shows 3/5 and so on.
+- On drop the envelope lands above the tray, a big red postmark reading SUPPORT or MARKETING thuds
+  onto it, the tray gives a little, and the envelope slides in. Under 0.5s in total. A counter shows 3/5 and so on.
 - Tap and keyboard: every envelope has a Support and a Marketing button. With the envelope focused,
   Left arrow is Support and Right arrow is Marketing. Each placement is announced politely.
-- Right or wrong is not shown until the end. The end screen has the score, Paridhi's sort with a
-  one-line reason per email, the closing line, Play again and Close.
+- Right or wrong is not shown until the end. The end screen has the score line stamped
+  like a postmark, then each email with the visitor's pick next to Paridhi's, a tick or cross, and a
+  one-line reason, the closing line, Play again and Close.
 - Reduced motion: no tilt, slide or shake. The envelope moves instantly and the postmark simply
   appears for a moment. (Dragging still follows the pointer.)
 - Only `transform` and `opacity` are animated. No sound. Nothing is saved or sent.

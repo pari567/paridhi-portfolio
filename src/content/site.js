@@ -341,6 +341,8 @@ export const site = {
     disclaimer: 'Fictional emails. My real inbox stays private.',
     instructions: 'Drag each email to a tray, or use its buttons.',
     keyboardHint: 'Left arrow for Support, right arrow for Marketing.',
+    from: 'From: a customer',
+    postmarkPlace: 'Vancouver', // printed under the word on the postmark
     email: 'Email',
     sorted: 'Sorted',
     placedIn: 'Placed in',
@@ -357,7 +359,8 @@ export const site = {
       { min: 0, text: 'Tricky, right?' },
     ],
     mySort: "How I'd sort them",
-    youSaid: 'You said',
+    you: 'You',
+    me: 'Me',
     closing:
       "Support keeps customers happy. Marketing signals tell you what to make next. That's how 50+ emails a week become ideas for content and campaigns.",
     playAgain: 'Play again',
