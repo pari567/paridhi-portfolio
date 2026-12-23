@@ -21,9 +21,11 @@ illustrated project covers, the skill sticker sheet, and most tilting.
 4. Things I've built: Thread, Blush, Personal dashboard, AI workflows, plus a "This website" line
 5. About: about text, what I'm looking for, facts list, leadership and volunteering
 6. Skills: grouped list + certifications and awards
-7. Coming next: the three planned case studies, title and one line each, no links
-8. Your visit, analyzed
-9. Contact + footer
+7. Your visit, analyzed
+8. Contact + footer
+
+No "Coming next" section: nothing planned or unfinished is shown, except SQL (currently
+learning, under Skills) and Blush (marked In progress).
 
 Nav: About · Experience · Projects · Built · Skills · Contact · Resume (Resume hidden until the
 link exists in `site.js`). On phones, the nav collapses to the name + Resume + a menu button.
@@ -69,7 +71,7 @@ Load from Google Fonts with `display=swap` and real fallbacks
 - Section heading pattern: small DM Mono label (e.g. `02 · PROJECTS` only if numbering is kept
   consistently, otherwise just the name) + Fraunces title + one-line intro on the right on desktop.
 - Section names are plain: About, Experience, Projects, Things I've built, Skills, Contact.
-  Plus "Coming next" and "Your visit, analyzed".
+  Plus "Your visit, analyzed".
 - Thin rules (`--line`) separate things. Few boxes. Shadows only on the two paper objects
   (photo stamp, experience stamps) and the visit receipt.
 - Backgrounds: hero and contact are `--cocoa`. Everything else alternates `--paper` / `--paper-2`.
@@ -83,7 +85,7 @@ Load from Google Fonts with `display=swap` and real fallbacks
 | Projects | None. Real charts carry this section |
 | Experience | Stamps + postmark |
 | Things I've built | None. Real screenshots, framed simply |
-| About, Skills, Coming next, Contact | None |
+| About, Skills, Contact | None |
 | Your visit, analyzed | Receipt-style report (paper with a torn or zigzag bottom edge) |
 
 Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience stamps.
@@ -104,7 +106,8 @@ Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience 
   No stickers, no ratings, no percentages.
 - **Charts**: hand-drawn feel is NOT wanted. Clean SVG, thin axes in `--muted`, data in `--cocoa`,
   highlight in `--cherry`, labels in DM Mono. Every chart has a text summary for screen readers.
-- **Case study template**: built in stage 1, hidden until a case study exists in `site.js`.
+- **Case study template**: built in stage 1, hidden until a finished case study exists in `site.js`.
+  Never shows planned case studies.
   Sections: problem, my role, what I did, result, what I'd do next.
 
 ## Motion

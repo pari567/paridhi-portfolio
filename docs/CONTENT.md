@@ -241,15 +241,15 @@ These matter as much as my work experience. Give each one its full story.
 
 **What it is:** Designed and built by me with Claude.
 
-## 8. Case studies I'll add later
+## 8. Case studies
 
-These aren't written yet. Include them in the planning so the site has a place for them, but don't write results, invent details or publish empty pages. I'll work on them one at a time, in this order.
+None on the site yet. **Don't show planned or unfinished work**: no "Coming next" section, no
+case study titles, no teasers. The only things shown as unfinished are SQL (under Skills, as
+currently learning) and Blush (marked "In progress").
 
-1. **Finding the leaks in an e-commerce funnel.** Where do online shoppers drop off, and what would I test to bring them back? SQL in BigQuery on Google's public GA4 sample data, a Looker Studio dashboard and a test plan. Planned for January 2027.
-2. **What a customer inbox can teach a marketing team.** How I turned The Review Course's inbox into a tracked follow-up system. Needs the company's approval to share.
-3. **Shipping 8 videos a month.** How I reworked a video pipeline. Needs the company's approval to share.
-
-Each one will cover: the problem, my role, what I did, the result, and what I'd do next.
+A case study template exists in the code but stays hidden until Paridhi adds a finished case
+study to `site.js`. Each one will cover: the problem, my role, what I did, the result, and what
+I'd do next.
 
 ## 9. Skills
 

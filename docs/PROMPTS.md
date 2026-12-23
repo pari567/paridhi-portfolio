@@ -33,7 +33,7 @@ Build stage 1: the whole site with all real content and no interactions yet.
    and any components that use them (ask me before deleting files). Remove the old sections
    we no longer need.
 2. Create src/content/site.js from docs/CONTENT.md: links, hero, about, facts, jobs, projects,
-   builds, case studies (planned), skills, certifications, leadership, contact, SEO text.
+   builds, case studies (empty list for now), skills, certifications, leadership, contact, SEO text.
    Use the copy exactly. The resume link is empty for now; anything that needs it stays hidden
    until it is filled in.
 3. Create src/config/features.js with every flag from docs/INTERACTIONS.md, all false for now.
@@ -43,8 +43,7 @@ Build stage 1: the whole site with all real content and no interactions yet.
    tools, link; no charts yet), Experience (stamps + plain role list + role panel, no
    postmark animation yet), Things I've built (text only until screenshots exist), About
    (with the facts list), Skills (grouped list with "used for" notes, SQL as currently
-   learning, certifications), Coming next (three planned case studies, title and one line,
-   no links), Your visit, analyzed (static receipt layout with "coming soon" hidden while
+   learning, certifications), Your visit, analyzed (static receipt layout with "coming soon" hidden while
    the flag is off: render nothing when off), Contact, footer.
 6. Build a reusable CaseStudy template component that renders only when a case study in
    site.js has status "published". None do yet, so nothing shows.

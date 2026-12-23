@@ -32,6 +32,8 @@ the more expressive way to see the same person. It must never feel irritating or
 - Projects and builds matter as much as work experience.
 
 ## Things removed on purpose
+- Any "Coming next" section or planned case studies. Only finished work is shown, except SQL
+  (currently learning) and Blush (in progress).
 - Constella (she didn't build it). Never mention it.
 - The mood grid demo, the marquee, the ticket stubs, sticker sheets, tape, starbursts.
 - Blush is a project on the site, not a site mascot. The blob only appears inside its own card.
