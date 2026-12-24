@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { site } from '../../content/site.js'
-import useInView from '../useInView.js'
 import './bank-dashboards.css'
 
 // The charts respond to clicking and dragging. The dropdown above each one does the same thing
@@ -12,7 +11,6 @@ function applyChoice(view, { store, unit, fields }, choice) {
 
 function Dashboard({ chart }) {
   const { labels } = site.bank
-  const [ref, near] = useInView({ rootMargin: '600px 0px' })
   const holder = useRef(null)
   const viewRef = useRef(null)
   const [status, setStatus] = useState('loading')
@@ -20,7 +18,6 @@ function Dashboard({ chart }) {
   const id = useId()
 
   useEffect(() => {
-    if (!near) return undefined
     let cancelled = false
     let result = null
     async function load() {
@@ -66,7 +63,7 @@ function Dashboard({ chart }) {
       viewRef.current = null
       result?.finalize()
     }
-  }, [near, chart])
+  }, [chart])
 
   const onPick = (e) => {
     const i = Number(e.target.value)
@@ -75,7 +72,7 @@ function Dashboard({ chart }) {
   }
 
   return (
-    <div ref={ref} className="bank-dashboard">
+    <div className="bank-dashboard">
       <h5>{chart.title}</h5>
       <label className="bank-picker" htmlFor={id}>
         {chart.picker.label}
@@ -94,6 +91,7 @@ function Dashboard({ chart }) {
   )
 }
 
+// Shown only once the project's panel is open, so nothing here (vega included) loads before that.
 export default function BankDashboards() {
   const copy = site.bank
   return (
@@ -103,6 +101,9 @@ export default function BankDashboards() {
       {copy.charts.map((c) => (
         <Dashboard key={c.id} chart={c} />
       ))}
+      {/* Vega puts its tooltip at the end of the page, which is behind an open popup. It uses this
+          one instead when it finds it. */}
+      <div id="vg-tooltip-element" className="vg-tooltip" />
     </div>
   )
 }

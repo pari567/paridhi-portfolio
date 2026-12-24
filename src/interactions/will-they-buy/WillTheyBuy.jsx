@@ -1,6 +1,5 @@
 import { useId, useState } from 'react'
 import { site } from '../../content/site.js'
-import useInView from '../useInView.js'
 import useJson from '../useJson.js'
 import './will-they-buy.css'
 
@@ -101,15 +100,15 @@ function Widget({ grid, recall }) {
   )
 }
 
-// "Will they buy?" Real predictions, looked up in public/data/shopper-grid.json.
+// "Will they buy?" Real predictions, looked up in public/data/shopper-grid.json. The file loads when
+// this appears, which is only once the project's panel is open.
 export default function WillTheyBuy() {
   const copy = site.shoppers.widget
-  const [ref, near] = useInView({ rootMargin: '600px 0px' })
-  const grid = useJson('/data/shopper-grid.json', near)
-  const recall = useJson('/data/shoppers-chart.json', near)
+  const grid = useJson('/data/shopper-grid.json', true)
+  const recall = useJson('/data/shoppers-chart.json', true)
 
   return (
-    <div ref={ref} className="project-extra wtb">
+    <div className="project-extra wtb">
       <h4 className="extra-title">{copy.title}</h4>
       <p className="extra-label">{copy.label}</p>
       {grid && <Widget grid={grid} recall={recall} />}

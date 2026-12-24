@@ -87,7 +87,28 @@ export const features = {
   shopping is valid research.") instead of zeros.
 - A "Refresh report" button recalculates.
 
+## Projects: cards that open
+- Added in December 2026. The three projects are cards (see DESIGN.md, "Projects spread"). A card shows a
+  static chart, a tag, the title and the key result in words, so nothing has to be opened to learn
+  the result.
+- **Opening**: the card grows into a large panel in under 0.45s: a plain sheet scales up from the
+  card's place while the content fades in. Closing reverses it, a little faster. Only `transform` and
+  `opacity` move. It is hand-written with the browser's own animation API, so no extra code is loaded.
+- **Accessible dialog**: native `<dialog>`. Focus stays inside, Esc and the close button (and a click on
+  the dimmed page) close it, and focus returns to the card. A full-screen sheet on phones.
+- **Order inside**: question, what we did, what we found, my part (where there is one), any other
+  notes, the chart, the interactive part, tools, link.
+- **Links**: `#online-shoppers`, `#heartstrings` and `#bank-dashboards` open their project, also when
+  the page is loaded from such a link. Closing clears the hash. The browser's Back button closes the
+  panel too.
+- **Loading**: `vega-embed`, the bank chart files and the shopper grid load only once their panel is open.
+  The page itself loads only the small SHAP file and the heatmap snapshot, near the section.
+- The heatmap snapshot (`public/images/bank-heatmap.svg`) is drawn from Paridhi's own chart file by
+  `scripts/bank_cover.mjs`. Run it again if the chart file changes.
+- Reduced motion, or `smallTouches` off: the panel opens and closes instantly.
+
 ## 4. Projects: charts draw on scroll
+- Since the cards: this happens inside the open panel. The covers on the cards never animate.
 - Each project's real chart draws when it enters the viewport (bars grow, lines trace), then the
   key finding gets a pen-mark highlight (a butter highlighter stroke behind the words, or a red
   circle around the key bar).
@@ -154,8 +175,8 @@ export const features = {
 
 ## 8. Bank dashboards
 - Embed Paridhi's real interactive Altair/Vega-Lite charts when she provides the files
-  (Altair `chart.to_json()` specs in `public/data/bank/`). Load `vega-embed` lazily when the
-  section is near the viewport. Theme the charts with our tokens.
+  (Altair `chart.to_json()` specs in `public/data/bank/`). Load `vega-embed` lazily, once the
+  project's panel is open. Theme the charts with our tokens.
 - Built in stage 4. The files are Paridhi's originals and are never edited: fonts and neutral
   colours come from a Vega-Lite config, and the data colours stay as she set them.
 - A dropdown above each chart does the same as clicking or dragging, for keyboard and touch.
@@ -168,8 +189,7 @@ export const features = {
 
 ## Small touches (flag: `smallTouches`)
 - Status: turned on in stage 2 for the hero only (photo tilt, rubber-stamp hero buttons).
-  The card expand animation is still to come (stage 11) and will use the same flag.
+  The project cards' opening animation uses the same flag.
 - Photo stamp tilts slightly with the mouse (max ~4°), desktop only.
 - Buttons press down like a rubber stamp (scale .97 + 1px down, ~120ms).
-- Project cards expand smoothly into the full story (layout animation, under 0.45s). Results are
-  visible before expanding.
+- Project cards grow into their panel (see "Projects: cards that open").

@@ -67,8 +67,7 @@ export const site = {
   },
 
   labels: {
-    readMore: 'Read the full story',
-    readLess: 'Show less',
+    openProject: 'Open project',
     tools: 'Tools',
     skills: 'Skills',
     takeaway: 'What I took away',
@@ -89,9 +88,12 @@ export const site = {
   },
 
   // Order here is the order on the page.
+  // The first project is the large feature card. `id` is also the link that opens it (#online-shoppers).
+  // `card` is the closed card. Story items marked `first` come before the findings in the open panel.
   projects: [
     {
       id: 'online-shoppers',
+      card: { tag: 'Data science', result: 'Page value was the strongest predictor of a purchase.' },
       title: 'Online Shoppers Purchase Prediction',
       category: 'Data science',
       context: ['DSCI 310, UBC', 'January to April 2026', 'Team of four'],
@@ -115,6 +117,7 @@ export const site = {
         },
         {
           heading: 'What we did',
+          first: true,
           text: 'Trained a random forest model on the public Online Shoppers Purchasing Intention dataset, then used SHAP to explain which behaviours pushed a session towards a purchase. We built the whole analysis as a reproducible pipeline with Docker, automated tests, and a separate Python package for our shared functions.',
         },
         {
@@ -130,6 +133,10 @@ export const site = {
     },
     {
       id: 'heartstrings',
+      card: {
+        tag: 'Behavioural research',
+        result: 'The infographic group reported higher average distress (3.20) than the article group (2.67).',
+      },
       title: 'Heartstrings Against Headlines',
       category: 'Behavioural research',
       context: ['PSYC 217 Research Methods, UBC (A+)', 'September to December 2023', 'Team project'],
@@ -143,6 +150,7 @@ export const site = {
       story: [
         {
           heading: 'What we did',
+          first: true,
           text: 'Took a real news story about wildfires on Vancouver Island and made an infographic from the same facts. Participants were randomly assigned to one version, then rated their distress. We recruited 21 people and analyzed 17 after attention checks.',
         },
         {
@@ -157,7 +165,8 @@ export const site = {
       interaction: 'twoFormats',
     },
     {
-      id: 'bank-marketing',
+      id: 'bank-dashboards',
+      card: { tag: 'Data viz', result: 'The youngest and oldest clients were the most likely to say yes.' },
       title: 'Bank Marketing Dashboards',
       category: 'Data visualization',
       context: ['DSCI 420, UBC'],
@@ -178,6 +187,7 @@ export const site = {
       story: [
         {
           heading: 'What it is',
+          first: true,
           text: "Four interactive dashboards on 41,188 records from a Portuguese bank's phone campaigns.",
         },
         {
@@ -192,7 +202,7 @@ export const site = {
       toolsLabel: 'Tools',
       tools: ['Python', 'Altair', 'Vega-Lite', 'pandas', 'Jupyter'],
       link: null,
-      chart: null,
+      chart: 'bank',
       interaction: 'bankEmbeds',
     },
   ],
@@ -238,6 +248,7 @@ export const site = {
       title: 'Average distress, 1 to 5 scale',
       summary:
         'Average personal distress on a 1 to 5 scale, 17 people. Infographic group 3.20, standard deviation 0.82. Article group 2.67, standard deviation 0.83.',
+      coverCaption: 'Small sample: a signal, not proof. n = 17.',
       caption: 'Small sample: a signal, not proof. n = 17. Thin lines show ±1 SD (0.82 and 0.83).',
       min: 1,
       max: 5,
@@ -295,6 +306,12 @@ export const site = {
   // Bank dashboards: Paridhi's own Vega-Lite charts, in public/data/bank. Only the words around them live here.
   // `picker` repeats the chart's click or drag as a dropdown; its names must match the chart file.
   bank: {
+    // A snapshot of the heatmap for the card, drawn from the chart file by scripts/bank_cover.mjs.
+    cover: {
+      title: 'Subscription rate (%) by education and marital status',
+      src: '/images/bank-heatmap.svg',
+      alt: 'Heatmap of subscription rate by education level and marital status, from my dashboard.',
+    },
     title: 'Explore my two dashboards',
     hint: 'Click a cell or drag on the chart to explore.',
     labels: { loading: 'Loading the chart…', failed: 'The chart did not load. The findings are written above.' },

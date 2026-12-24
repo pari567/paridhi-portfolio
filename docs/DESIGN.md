@@ -12,6 +12,9 @@ Revision (stage 3, December 2026): the "At a glance" ticket row is gone. Its num
 the role cards as plain stats, Experience became a swipeable row of role cards, and the ticket
 style is now one single ticket in Contact.
 
+Revision (Projects cards, December 2026): Projects is now an asymmetric spread of three cards that
+open into a panel, instead of three full-length write-ups down the page.
+
 ## Keep from the v1 prototype
 - The palette and typefaces below
 - The dark opening section (hero)
@@ -128,9 +131,21 @@ Tilt is allowed only on the photo stamp and, subtly (≤2°), on the experience 
 - **Buttons**: pill shape, DM Mono uppercase label. Primary: cherry fill + paper text on light,
   butter fill + cocoa text on dark. Secondary: outline. Press state looks like a rubber stamp:
   scale 0.97 + small downward shift, ~120ms.
-- **Project card**: question (Fraunces italic), real chart, **result written out in plain text
-  and always visible**, tools as small mono labels, link. "Read the full story" expands the card
-  smoothly in place (no flip, no modal required).
+- **Projects spread**: an asymmetric magazine spread on the cocoa band, never a uniform row.
+  Desktop: Online Shoppers is one large feature card on the left (about 7 of 12 columns), with
+  Heartstrings and Bank Marketing stacked on the right, together as tall as the feature card.
+  At 960px and below the cards stack, feature card first.
+- **Project card**: a clean editorial card. 1px `--line-dark` border, small radius, generous
+  padding, no shadow, no tilt, and no polaroid, stamp or tape styling. From top to bottom: the real
+  chart as the cover (static and small), a mono tag in butter, the Fraunces title, **one plain line
+  with the key result**, and "Open project" with an arrow. The whole card is clickable. On hover or
+  focus the border turns butter. Covers: SHAP bars (Online Shoppers), the 3.20 and 2.67 bars
+  (Heartstrings), a snapshot of Paridhi's own heatmap on `--paper-2` (Bank).
+- **Project panel**: the opened card. Cocoa with a thin border, up to 1180px wide, over a dimmed page;
+  a full-screen sheet on phones. A slim bar with the tag and a round close button stays in view.
+  Below it: title, question, then rows with a mono label on the left and text on the right (stacked on
+  phones), separated by thin rules, then the chart and the interactive part at full width, then tools
+  and the GitHub link. The result is plain text in here too, never only in a chart.
 - **Contact ticket**: the only ticket on the site. Paper stub with notched edges and a dashed tear
   line, following v1: "Admit one" on the stub, then "Coffee chat" and "Vancouver or video call".
   The contact buttons sit directly under it. It is not a button itself.

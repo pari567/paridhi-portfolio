@@ -1,105 +1,78 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { site } from '../content/site.js'
 import Section from '../components/Section.jsx'
-import Tools from '../components/Tools.jsx'
-import ExternalLink from '../components/ExternalLink.jsx'
-import { features } from '../config/features.js'
-import BankDashboards from '../interactions/bank-dashboards/BankDashboards.jsx'
-import HeartstringsChart from '../interactions/two-formats/HeartstringsChart.jsx'
-import TwoFormats from '../interactions/two-formats/TwoFormats.jsx'
-import ShoppersChart from '../interactions/will-they-buy/ShoppersChart.jsx'
-import WillTheyBuy from '../interactions/will-they-buy/WillTheyBuy.jsx'
+import useHashPanel from '../interactions/useHashPanel.js'
+import ProjectCover from './ProjectCover.jsx'
+import ProjectPanel from './ProjectPanel.jsx'
+import './projects.css'
 
-// `chart` and `interaction` in site.js name one of these. Interactions follow their flag.
-const charts = { shoppers: ShoppersChart, heartstrings: HeartstringsChart }
-const interactions = { willTheyBuy: WillTheyBuy, twoFormats: TwoFormats, bankEmbeds: BankDashboards }
+const ids = site.projects.map((p) => p.id)
 
-function Project({ project }) {
-  const [open, setOpen] = useState(false)
-  const { labels } = site
-  const storyId = `${project.id}-story`
-  const Chart = charts[project.chart]
-  const Interaction = features[project.interaction] && interactions[project.interaction]
-
+// The whole card is clickable: the button's own area is stretched over it in projects.css.
+function ProjectCard({ project, onOpen }) {
   return (
-    <article className="project" aria-labelledby={`${project.id}-title`}>
-      <div className="project-grid">
-        <div>
-          <p className="project-meta label">
-            <span className="category">{project.category}</span>
-            {project.context.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
-          </p>
-          <h3 id={`${project.id}-title`} className="project-title">
-            {project.title}
-          </h3>
-          <p className="project-question">{project.question}</p>
-          {project.figure && (
-            <div className="figure">
-              <p className="figure-value">{project.figure.value}</p>
-              <p className="figure-label label">{project.figure.label}</p>
-            </div>
-          )}
-          {Chart && <Chart />}
-        </div>
-
-        <div>
-          {/* The result is always visible: no click needed. */}
-          <div className="project-result">
-            <h4 className="label accent">{project.result.heading}</h4>
-            {project.result.key && <p className="key-finding">{project.result.key}</p>}
-            {project.result.text && <p>{project.result.text}</p>}
-            {project.result.bullets.length > 0 && (
-              <ul className="bullets">
-                {project.result.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <Tools items={project.tools} label={project.toolsLabel} />
-
-          <div className="project-actions">
-            {project.story.length > 0 && (
-              <button
-                type="button"
-                className="disclosure"
-                aria-expanded={open}
-                aria-controls={storyId}
-                onClick={() => setOpen((v) => !v)}
-              >
-                <span className="disclosure-label">{open ? labels.readLess : labels.readMore}</span>
-                <span className="sign" aria-hidden="true">
-                  {open ? '−' : '+'}
-                </span>
-              </button>
-            )}
-            {project.link && <ExternalLink href={project.link.url}>{project.link.label}</ExternalLink>}
-          </div>
-
-          <div id={storyId} className="story" hidden={!open}>
-            {project.story.map((s) => (
-              <div key={s.heading}>
-                <h4 className="label accent">{s.heading}</h4>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <article id={project.id} className="project-card" aria-labelledby={`${project.id}-title`}>
+      <ProjectCover chart={project.chart} />
+      <div className="card-text">
+        <p className="label accent">{project.card.tag}</p>
+        <h3 id={`${project.id}-title`}>{project.title}</h3>
+        <p className="card-result">{project.card.result}</p>
+        <button type="button" className="card-open" aria-haspopup="dialog" onClick={() => onOpen(project.id)}>
+          <span className="card-open-label">{site.labels.openProject}</span>
+          <span className="sr-only">: {project.title}</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5" />
+          </svg>
+        </button>
       </div>
-      {Interaction && <Interaction />}
     </article>
   )
 }
 
 export default function Projects() {
+  const [openId, open, close] = useHashPanel(ids)
+  // The panel on screen. It outlives `openId` for a moment, while the closing move plays.
+  const [shown, setShown] = useState(openId)
+  if (openId && openId !== shown) setShown(openId)
+
+  // Arriving from a link such as /#heartstrings: the page wasn't built yet when the browser looked
+  // for the card, so bring it into view behind the panel.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (ids.includes(id)) document.getElementById(id).scrollIntoView({ behavior: 'instant' })
+  }, [])
+
+  const getCard = useCallback(() => document.getElementById(shown), [shown])
+  const onClosed = useCallback(() => setShown(null), [])
+
+  // Runs once the panel is off the page: only then can the card behind it take the focus back.
+  useEffect(() => {
+    if (!shown) return undefined
+    return () => document.querySelector(`#${shown} .card-open`)?.focus({ preventScroll: true })
+  }, [shown])
+
+  const project = site.projects.find((p) => p.id === shown)
+
   return (
     <Section id="projects" title={site.sections.projects} tone="cocoa">
-      {site.projects.map((p) => (
-        <Project key={p.id} project={p} />
-      ))}
+      <div className="project-spread">
+        {site.projects.map((p) => (
+          <ProjectCard key={p.id} project={p} onOpen={open} />
+        ))}
+      </div>
+      {project &&
+        createPortal(
+          <ProjectPanel
+            key={shown}
+            project={project}
+            closing={openId !== shown}
+            getCard={getCard}
+            onClose={close}
+            onClosed={onClosed}
+          />,
+          document.body,
+        )}
     </Section>
   )
 }

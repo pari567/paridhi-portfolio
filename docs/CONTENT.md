@@ -420,3 +420,19 @@ Staff tried the longer hours for six weeks. In that time, evening visits rose fr
 The library also added 12 desks and a tea cart by the front door. The new hours start on March 3. Anyone with a library card can book a desk online.
 
 The infographic shows the same facts.
+
+## 20. Project cards
+
+Shown on the closed cards. The result lines are the ones from section 6.
+
+| Project | Tag | Key result line | Link |
+|---|---|---|---|
+| Online Shoppers Purchase Prediction | Data science | Page value was the strongest predictor of a purchase. | `#online-shoppers` |
+| Heartstrings Against Headlines | Behavioural research | The infographic group reported higher average distress (3.20) than the article group (2.67). | `#heartstrings` |
+| Bank Marketing Dashboards | Data viz | The youngest and oldest clients were the most likely to say yes. | `#bank-dashboards` |
+
+Under the Heartstrings bars: Small sample: a signal, not proof. n = 17.
+
+Above the bank heatmap: Subscription rate (%) by education and marital status
+
+**Button:** Open project
