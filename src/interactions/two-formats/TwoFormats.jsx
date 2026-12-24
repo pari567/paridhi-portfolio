@@ -71,7 +71,7 @@ export default function TwoFormats() {
   return (
     <div className="project-extra tf">
       <h4 className="extra-title">{copy.title}</h4>
-      <p className="extra-label">{copy.label}</p>
+      <p className="extra-label">{copy.label} {copy.realStudy}</p>
       <div className="tf-body">
         <div>
           <fieldset className="tf-switch">

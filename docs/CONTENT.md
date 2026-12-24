@@ -404,3 +404,19 @@ Approved by Paridhi. The emails are fictional.
 **Scores:** 5/5. Spot on. · 4/5. Sharp eye. · 3/5. Not bad. · lower: Tricky, right?
 
 **Closing line:** Support keeps customers happy. Marketing signals tell you what to make next. That's how 50+ emails a week become ideas for content and campaigns.
+
+## 19. "Same story, two formats" example
+
+Approved by Paridhi. The story is fictional.
+
+**Label:** A short example written for this site. Our real study used a news article about wildfires on Vancouver Island.
+
+**Headline:** Brindle Bay library will stay open until 9 p.m.
+
+The Brindle Bay library will stay open until 9 p.m. on weekdays this spring, three hours later than before.
+
+Staff tried the longer hours for six weeks. In that time, evening visits rose from 40 a day to 95. Most people came to study or to use the free wifi.
+
+The library also added 12 desks and a tea cart by the front door. The new hours start on March 3. Anyone with a library card can book a desk online.
+
+The infographic shows the same facts.

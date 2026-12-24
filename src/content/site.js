@@ -247,10 +247,11 @@ export const site = {
         { id: 'article', label: 'Article', value: 2.67, sd: 0.83, display: '2.67' },
       ],
     },
-    // The story is fictional. Draft, waiting for Paridhi's approval.
+    // The story is fictional and approved by Paridhi (docs/CONTENT.md section 19).
     twoFormats: {
       title: 'Same story, two formats',
       label: 'A short example written for this site.',
+      realStudy: 'Our real study used a news article about wildfires on Vancouver Island.',
       legend: 'Story format',
       formats: [
         { id: 'article', label: 'Article' },
