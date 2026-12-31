@@ -107,10 +107,12 @@ function RoleCard({ job }) {
         ))}
       </ul>
       <div className="role-side">
-        <div className="takeaway-note">
-          <h4 className="label">{labels.takeaway}</h4>
-          <p className="takeaway-quote">{job.takeaway}</p>
-        </div>
+        {job.takeaway && (
+          <div className="takeaway-note">
+            <h4 className="label">{labels.takeaway}</h4>
+            <p className="takeaway-quote">{job.takeaway}</p>
+          </div>
+        )}
         {job.tools.length > 0 && (
           <div>
             <h4 className="label muted">{labels.tools}</h4>

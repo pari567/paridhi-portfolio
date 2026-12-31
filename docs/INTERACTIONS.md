@@ -1,5 +1,16 @@
 # Interactions
 
+## Changes on December 29, 2026 (these replace anything older below)
+
+- **Projects:** "Will they buy?" is playable on the page and leads the section. Two smaller cards sit under it. All three open the same project panel. The bank card shows a small age chart, not the heatmap.
+- **Things I've built:** two colour tiles (Thread with a phone screenshot, Blush with a working check-in), then two short text entries. The Blush character on the site is an original drawing in `src/interactions/blush/`. Don't use the PNG character from the app.
+- **Experience:** no "What I took away" notes.
+- **About and Skills:** shorter. Each skill is listed once, with certifications beside the list.
+- **Script lettering:** only in the hero, "Work experience" and "Let's talk".
+- **Stamp edges:** every edge where a dark band meets a light one is perforated (`src/index.css`).
+- **Ticket:** the stub on the coffee chat ticket tears off and copies the email (`tearTicket` flag).
+- **Section padding:** `--section-pad` is `clamp(56px, 7.4vw, 100px)`.
+
 Build in this order, one stage each, and keep the site working after every one.
 Each has a flag in `src/config/features.js`. With a flag off, the section shows its plain,
 complete version.

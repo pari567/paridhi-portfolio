@@ -26,3 +26,15 @@
   /* The answer stays above the sliders, so it is in view while they move. */
   .wtb-body { grid-template: "result" "inputs" "honest" / minmax(0, 1fr); }
 }
+
+/* On the page: a panel of its own, with the answer as the big thing. */
+.wtb.compact { min-height: 340px; margin-top: clamp(24px, 3vw, 40px); padding: clamp(20px, 3vw, 40px); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.compact .wtb-body { margin-top: 0; }
+.compact .wtb-value, .compact .wtb-chance { color: var(--cherry); }
+.compact .wtb-chance { font-family: var(--f-display); font-weight: 400; font-size: clamp(84px, 12vw, 168px); line-height: .95; }
+.compact .wtb-field input, .compact .wtb-toggle input { accent-color: var(--cherry); }
+.compact .wtb-hint, .compact .label.muted, .compact .wtb-honest { color: var(--muted); }
+.compact .wtb-meter { background: var(--line); }
+.compact .wtb-meter span { background: var(--cherry); }
+.compact .wtb-honest { font-size: 15px; }
+.compact :focus-visible { outline-color: var(--cherry); }

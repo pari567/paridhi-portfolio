@@ -1,5 +1,6 @@
 // A full-width band with the section heading.
-// `tone` picks the background: 'paper', 'paper-2', 'sage-soft', 'butter-soft' or 'cocoa' (dark).
+// `tone` picks the background: 'paper', 'paper-2', 'butter-soft' or 'cocoa' (dark).
+// `quiet` makes the title small, for sections that open with something bigger.
 // `title` is { text, accent }: the accent word is set in script.
 export function SectionTitle({ id, title }) {
   const { text, accent } = title
@@ -19,13 +20,13 @@ export function SectionTitle({ id, title }) {
   )
 }
 
-export default function Section({ id, title, tone = 'paper', className = '', children }) {
+export default function Section({ id, title, tone = 'paper', quiet = false, className = '', children }) {
   const dark = tone === 'cocoa'
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`band ${tone} ${dark ? 'on-dark' : ''} ${className}`}
+      className={`band ${tone} ${dark ? 'on-dark' : ''} ${quiet ? 'quiet' : ''} ${className}`}
     >
       <div className="wrap">
         <SectionTitle id={`${id}-title`} title={title} />

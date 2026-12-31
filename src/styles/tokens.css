@@ -14,7 +14,6 @@
   --sage: #b9d4bf;       /* sparingly */
   --sage-deep: #2f5d46;  /* text on sage */
   --blush: #e9b8b0;      /* sparingly */
-  --sage-soft: #dde9dc;  /* band: Things I've built */
   --butter-soft: #f8edc9; /* band: Skills */
   --on-dark: rgba(246, 238, 220, 0.86);
   --on-dark-muted: rgba(246, 238, 220, 0.7);
@@ -30,7 +29,7 @@
   --wrap: 1180px;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  --section-pad: clamp(64px, 10vw, 128px);
+  --section-pad: clamp(56px, 7.4vw, 100px);
 
   /* Shadows: only for the paper objects */
   --shadow-paper: 0 22px 40px -18px rgba(0, 0, 0, 0.6);

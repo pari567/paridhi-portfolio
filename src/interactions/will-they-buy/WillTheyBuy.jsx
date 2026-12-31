@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { site } from '../../content/site.js'
+import useInView from '../useInView.js'
 import useJson from '../useJson.js'
 import './will-they-buy.css'
 
@@ -36,7 +37,7 @@ function Toggle({ label, checked, onChange }) {
   )
 }
 
-function Widget({ grid, recall }) {
+function Widget({ grid, recall, compact }) {
   const copy = site.shoppers.widget
   const [shopper, setShopper] = useState(() => ({
     returning: copy.start.returning,
@@ -74,7 +75,9 @@ function Widget({ grid, recall }) {
         <legend className="sr-only">{copy.legend}</legend>
         <Slider copy={copy.pageValue} values={pageValue} index={shopper.page} onChange={(page) => set({ page })} format={String} />
         <Slider copy={copy.exitRate} values={exitRate} index={shopper.exit} onChange={setExit} format={percent} />
-        <Slider copy={copy.bounceRate} values={bounceRate} index={shopper.bounce} onChange={setBounce} format={percent} />
+        {!compact && (
+          <Slider copy={copy.bounceRate} values={bounceRate} index={shopper.bounce} onChange={setBounce} format={percent} />
+        )}
         <div className="wtb-toggles">
           <Toggle label={copy.returning} checked={shopper.returning} onChange={(returning) => set({ returning })} />
           <Toggle label={copy.november} checked={shopper.november} onChange={(november) => set({ november })} />
@@ -100,12 +103,23 @@ function Widget({ grid, recall }) {
   )
 }
 
-// "Will they buy?" Real predictions, looked up in public/data/shopper-grid.json. The file loads when
-// this appears, which is only once the project's panel is open.
-export default function WillTheyBuy() {
+// "Will they buy?" Real predictions, looked up in public/data/shopper-grid.json.
+// `compact` is the version on the page: fewer controls, and it loads as it comes near.
+// The full version is in the project's panel, which only exists while it is open.
+export default function WillTheyBuy({ compact = false }) {
   const copy = site.shoppers.widget
-  const grid = useJson('/data/shopper-grid.json', true)
-  const recall = useJson('/data/shoppers-chart.json', true)
+  const [ref, near] = useInView({ rootMargin: '800px 0px' })
+  const load = !compact || near
+  const grid = useJson('/data/shopper-grid.json', load)
+  const recall = useJson('/data/shoppers-chart.json', load)
+
+  if (compact) {
+    return (
+      <div ref={ref} className="wtb compact">
+        {grid && <Widget grid={grid} recall={recall} compact />}
+      </div>
+    )
+  }
 
   return (
     <div className="project-extra wtb">

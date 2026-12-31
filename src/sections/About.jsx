@@ -13,10 +13,6 @@ export default function About() {
           {rest.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <div className="looking-for">
-            <h3 className="label accent">{about.lookingFor.heading}</h3>
-            <p>{about.lookingFor.text}</p>
-          </div>
         </div>
 
         <dl className="facts">
@@ -35,10 +31,10 @@ export default function About() {
           {leadership.map((l) => (
             <li key={l.role}>
               <h4>{l.role}</h4>
-              <p className="meta">
-                {l.org} · {l.dates}
-              </p>
               <p>{l.text}</p>
+              <p className="meta">
+                {l.org}, {l.dates}
+              </p>
             </li>
           ))}
         </ul>

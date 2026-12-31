@@ -11,7 +11,8 @@ export const features = {
   sortTheInbox: true, // "Support or marketing?" popup game, opened from The Review Course card
   twoFormats: true, // stage 4: same story as article and infographic
   bankEmbeds: true, // stage 4: Paridhi's real bank dashboards, loaded only when nearby
-  blushBlob: false, // stage 10: blob in the Blush card
+  blushBlob: true, // the Blush check-in in Things I've built
+  tearTicket: true, // the coffee chat ticket: tear off the stub to copy the email
   smallTouches: true, // on since stage 2 for the hero: photo tilt, stamp-press buttons (card expand comes in stage 11)
   postmarkSound: false, // optional thud sound, stays off by default
 }

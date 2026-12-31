@@ -1,5 +1,5 @@
 // All copy and data for the site. Components only read from here.
-// Source of truth for the wording: docs/CONTENT.md. Change the copy there first, then here.
+// This file is the source of truth for the wording (since Dec 29, 2026). Facts and what to keep off the site: docs/CONTENT.md.
 // An empty string, null or empty list means "don't show this". Nothing is ever shown as a placeholder.
 
 export const site = {
@@ -8,7 +8,7 @@ export const site = {
     title: 'Paridhi Bansal | Marketing Analytics & Consumer Insights',
     // Paridhi chose the short About text for the meta description.
     description:
-      "I'm a marketing coordinator with a background in psychology and data science. I like working out why people do what they do, then building something useful with the answer.",
+      "Marketing coordinator in Vancouver with a psychology and data science background. I write newsletters, report on campaigns, and like working out why people do what they do.",
   },
 
   links: {
@@ -44,7 +44,7 @@ export const site = {
     },
     reveal: 'You just did. Curiosity gap.',
     answer:
-      'I find out. Psychology for the why, data for the how much. Then I help turn it into campaigns, content and reports a team can use.',
+      'I studied psychology and data science to answer that. Now I work in marketing at a medical education company, where I write the newsletter, report on campaigns and read what customers send us.',
     buttons: [
       { label: 'See my work', target: 'projects', style: 'primary' },
       { label: 'Resume', link: 'resume', style: 'secondary' },
@@ -54,20 +54,20 @@ export const site = {
     photo: { src: '/photo-864.jpg', small: '/photo-640.jpg', alt: 'Paridhi Bansal, smiling', caption: "UBC Psych + Data · '26" },
   },
 
-  // Section titles. `accent` is the one word shown in script; it must appear in `text`.
+  // Section titles. `accent` is the word shown in script, used on two sections only. Leave it empty for a plain title.
   sections: {
     experience: { text: 'Work experience', accent: 'experience' },
-    projects: { text: 'Selected work', accent: 'work' },
-    caseStudies: { text: 'Case studies', accent: 'studies' },
-    built: { text: "Things I've built", accent: 'built' },
-    about: { text: 'About me', accent: 'me' },
-    skills: { text: 'Skills & tools', accent: 'tools' },
-    visitReport: { text: 'Your visit, analyzed', accent: 'analyzed' },
+    projects: { text: 'Projects', accent: '' },
+    caseStudies: { text: 'Case studies', accent: '' },
+    built: { text: "Things I've built", accent: '' },
+    about: { text: 'About me', accent: '' },
+    skills: { text: 'Skills', accent: '' },
+    visitReport: { text: 'Your visit, analyzed', accent: '' },
     contact: { text: "Let's talk", accent: 'talk' },
   },
 
   labels: {
-    openProject: 'Open project',
+    openProject: 'Read more',
     tools: 'Tools',
     skills: 'Skills',
     takeaway: 'What I took away',
@@ -83,17 +83,22 @@ export const site = {
     learning: 'Currently learning',
     usedFor: "Where I've used them",
     certifications: 'Certifications and awards',
-    leadership: 'Leadership and volunteering',
+    leadership: 'Volunteering and school',
     skipToContent: 'Skip to content',
   },
 
   // Order here is the order on the page.
   // The first project is the large feature card. `id` is also the link that opens it (#online-shoppers).
-  // `card` is the closed card. Story items marked `first` come before the findings in the open panel.
+  // `card` is what shows on the page before the project is opened. Story items marked `first` come before the findings in the open panel.
   projects: [
     {
       id: 'online-shoppers',
-      card: { tag: 'Data science', result: 'Page value was the strongest predictor of a purchase.' },
+      card: {
+        tag: 'Data science',
+        headline: 'Will they buy?',
+        text: 'Change what this online shopper does and see how likely our model thinks a sale is. My team trained it on 12,330 real shopping sessions.',
+        open: 'How we built it',
+      },
       title: 'Online Shoppers Purchase Prediction',
       category: 'Data science',
       context: ['DSCI 310, UBC', 'January to April 2026', 'Team of four'],
@@ -103,26 +108,26 @@ export const site = {
         heading: 'What we found',
         text: '',
         bullets: [
-          'Page value was the strongest predictor of a purchase.',
-          'High exit and bounce rates pointed to no purchase.',
-          'Returning visitors and November sessions were more likely to convert.',
-          'The model caught only about half of actual buyers.',
+          'Page value told us more than anything else. If someone viewed pages that usually lead to a sale, they were far more likely to buy.',
+          'High exit and bounce rates went with no purchase.',
+          'Returning visitors and people shopping in November bought more often.',
+          'The model caught only about half of the people who bought.',
         ],
       },
       story: [
         // Draft wording, waiting for Paridhi's approval (docs/CONTENT.md section 6).
         {
           heading: 'My part',
-          text: 'I built the data validation checks that run in the pipeline, wrote a class balance function with automated tests, made the SHAP plot easier to read and wrote its explanation, and contributed to the discussion of results.',
+          text: 'I wrote the data checks that run before the model does, and a tested function that measures how lopsided the buyers and non-buyers are. I also reworked the SHAP plot so it was easier to read, and wrote the explanation that goes with it.',
         },
         {
           heading: 'What we did',
           first: true,
-          text: 'Trained a random forest model on the public Online Shoppers Purchasing Intention dataset, then used SHAP to explain which behaviours pushed a session towards a purchase. We built the whole analysis as a reproducible pipeline with Docker, automated tests, and a separate Python package for our shared functions.',
+          text: 'We trained a random forest on the public Online Shoppers Purchasing Intention dataset, then used SHAP to see which behaviours pushed a session towards a purchase. The whole analysis runs from start to finish with Docker and automated tests, so anyone can repeat it.',
         },
         {
           heading: "What I'd tell a marketing team",
-          text: "Engagement on high-value pages says more about intent than traffic does. The model was good at spotting people who wouldn't buy, but it caught only about half of actual buyers, so I'd improve that before using it to target anyone.",
+          text: "Watch which pages people look at before you worry about how many people visit. I wouldn't target anyone with this model yet, though. It's good at spotting people who won't buy, but it misses about half of the people who will.",
         },
       ],
       toolsLabel: 'Tools',
@@ -135,7 +140,9 @@ export const site = {
       id: 'heartstrings',
       card: {
         tag: 'Behavioural research',
-        result: 'The infographic group reported higher average distress (3.20) than the article group (2.67).',
+        headline: 'Does an infographic hit harder than an article?',
+        text: 'We gave people the same wildfire story in two formats and asked how distressed they felt. The infographic scored a little higher. It was only 17 people, so I would want to run it again.',
+        open: 'See the study',
       },
       title: 'Heartstrings Against Headlines',
       category: 'Behavioural research',
@@ -144,18 +151,18 @@ export const site = {
       figure: null, // the chart shows both numbers
       result: {
         heading: 'What we found',
-        text: "The infographic group reported higher average distress (3.20) than the article group (2.67). With a sample this small, it's a signal, not proof.",
+        text: 'On a 1 to 5 scale, average distress was 3.20 for the infographic and 2.67 for the article. With 17 people, that could still be chance.',
         bullets: [],
       },
       story: [
         {
           heading: 'What we did',
           first: true,
-          text: 'Took a real news story about wildfires on Vancouver Island and made an infographic from the same facts. Participants were randomly assigned to one version, then rated their distress. We recruited 21 people and analyzed 17 after attention checks.',
+          text: 'We took a real news story about wildfires on Vancouver Island and turned the same facts into an infographic. Each person was randomly given one version, then rated how distressed they felt. We recruited 21 people and kept 17 after attention checks.',
         },
         {
           heading: 'Why it matters for marketing',
-          text: "It's an A/B test of creative: same message, different format, different reaction.",
+          text: 'It works like an A/B test of an ad. The message stays the same and only the format changes.',
         },
       ],
       toolsLabel: 'Skills',
@@ -166,7 +173,12 @@ export const site = {
     },
     {
       id: 'bank-dashboards',
-      card: { tag: 'Data viz', result: 'The youngest and oldest clients were the most likely to say yes.' },
+      card: {
+        tag: 'Data visualization',
+        headline: "Who says yes to a bank's phone call?",
+        text: 'People over 65, more than anyone. Nearly half of them signed up, against fewer than one in ten people aged 36 to 55. My team built dashboards on 41,188 of these calls, and two of them are mine.',
+        open: 'Explore the charts',
+      },
       title: 'Bank Marketing Dashboards',
       category: 'Data visualization',
       context: ['DSCI 420, UBC'],
@@ -174,14 +186,14 @@ export const site = {
       figure: { value: '41,188', label: 'bank campaign records turned into dashboards with my team' },
       result: {
         heading: 'What we found',
-        key: 'The youngest and oldest clients were the most likely to say yes.',
+        key: 'Nearly half of the clients over 65 said yes.',
         text: '',
         // Two of these are shorter than docs/CONTENT.md, to match the chart data. Paridhi to confirm.
         bullets: [
-          'Age showed a U-shape: the youngest (18 to 25) and oldest (65+) groups had the highest subscription rates.',
-          'Single clients subscribed more often than married clients at most education levels, and university-educated clients more often than those with basic education.',
-          'Subscriptions clustered when interest rates were low.',
-          'Loan status made little difference (subscription rates from 10.7% to 11.7%).',
+          'Age mattered most at the two ends: 47% of clients over 65 signed up and 21% of those aged 18 to 25, against about 9% of those aged 36 to 55.',
+          'Single clients signed up more often than married clients at most education levels.',
+          'More people signed up when interest rates were low.',
+          'Having a loan made almost no difference (10.7% to 11.7%).',
         ],
       },
       story: [
@@ -192,11 +204,7 @@ export const site = {
         },
         {
           heading: 'My part',
-          text: 'The demographic and financial views. I built a linked heatmap of education and marital status, an age-group chart, and a scatter plot of economic indicators you can filter by dragging.',
-        },
-        {
-          heading: 'Result',
-          text: 'People can explore for themselves how age, education, marital status and the economy relate to sign-ups.',
+          text: 'I made the two dashboards on who the clients were and what the economy was doing. Both are below, and you can click or drag on them.',
         },
       ],
       toolsLabel: 'Tools',
@@ -226,7 +234,7 @@ export const site = {
     },
     widget: {
       title: 'Will they buy?',
-      label: "Predictions from our team's random forest, for example shoppers.",
+      label: "These are real predictions from our team's random forest, for made-up shoppers.",
       legend: "The shopper's behaviour",
       pageValue: { label: 'Page value', hint: 'How much the pages they viewed tend to lead to a sale.' },
       exitRate: { label: 'Exit rate', hint: 'How often those pages are the last one people see.' },
@@ -234,7 +242,7 @@ export const site = {
       returning: 'Returning visitor',
       november: 'November',
       chance: 'Predicted chance of purchase',
-      honest: 'Worth knowing: the model caught only about half of actual buyers.',
+      honest: "It isn't perfect. It caught only about half of the people who really bought.",
       honestCount: (caught, buyers) => `In our test data, that was ${caught} of ${buyers}.`,
       note: 'Everything else about the shopper stays typical. With November off, the month is May, the most common one in the data. Exit rate never drops below bounce rate, as in almost all real sessions.',
       // Must be values that exist in the grid file.
@@ -248,8 +256,7 @@ export const site = {
       title: 'Average distress, 1 to 5 scale',
       summary:
         'Average personal distress on a 1 to 5 scale, 17 people. Infographic group 3.20, standard deviation 0.82. Article group 2.67, standard deviation 0.83.',
-      coverCaption: 'Small sample: a signal, not proof. n = 17.',
-      caption: 'Small sample: a signal, not proof. n = 17. Thin lines show ±1 SD (0.82 and 0.83).',
+      caption: '17 people. Thin lines show ±1 SD (0.82 and 0.83).',
       min: 1,
       max: 5,
       ticks: [1, 2, 3, 4, 5],
@@ -293,12 +300,12 @@ export const site = {
           { value: 'Online', label: 'desk booking with a library card' },
         ],
       },
-      prompt: 'The facts are the same. Does it feel different?',
+      prompt: 'Same facts both times. Did one land differently?',
       reveal: 'See the result',
       result: {
         heading: 'What our study found',
         numbers: '3.20 vs 2.67',
-        text: 'With a real news story, the infographic group reported higher average distress (3.20 out of 5) than the article group (2.67). Only 17 people, so it is a signal, not proof.',
+        text: 'With a real news story, average distress was 3.20 out of 5 for the infographic and 2.67 for the article. That was only 17 people, so it could still be chance.',
       },
     },
   },
@@ -306,11 +313,17 @@ export const site = {
   // Bank dashboards: Paridhi's own Vega-Lite charts, in public/data/bank. Only the words around them live here.
   // `picker` repeats the chart's click or drag as a dropdown; its names must match the chart file.
   bank: {
-    // A snapshot of the heatmap for the card, drawn from the chart file by scripts/bank_cover.mjs.
-    cover: {
-      title: 'Subscription rate (%) by education and marital status',
-      src: '/images/bank-heatmap.svg',
-      alt: 'Heatmap of subscription rate by education level and marital status, from my dashboard.',
+    // The small age chart on the card. Rates (%) copied from public/data/bank/view1-demographics.json.
+    ages: {
+      title: 'Signed up, by age (%)',
+      rows: [
+        { label: '18-25', value: 21 },
+        { label: '26-35', value: 12 },
+        { label: '36-45', value: 9 },
+        { label: '46-55', value: 9 },
+        { label: '56-65', value: 15 },
+        { label: '65+', value: 47, highlight: true },
+      ],
     },
     title: 'Explore my two dashboards',
     hint: 'Click a cell or drag on the chart to explore.',
@@ -391,32 +404,23 @@ export const site = {
       dates: 'June 2026 to present',
       location: 'Remote, Vancouver',
       about:
-        'Medical education for family physicians across Canada. I started in customer support and moved into content and marketing analytics within about three months.',
+        'Medical education for family physicians across Canada. I joined in customer support and moved into content and marketing analytics about three months later.',
       bullets: [
+        { label: '', text: 'Write the newsletter, blog posts and landing pages.' },
         {
-          label: 'Customer inbox',
-          text: 'To follow up on emails that could lead to a purchase, I built a tracking system: labels for buying intent, a log of each conversation, automated follow-up reminders and a weekly check of what converted.',
+          label: '',
+          text: "Track campaigns in Google Analytics 4 and Meta Ads Manager and report to the marketing lead every month. I've helped grow social engagement by 10%.",
         },
         {
-          label: 'Automation',
-          text: 'To get new website contacts onto the right email list, I built automations linking Wix, Zapier and Mailchimp.',
+          label: '',
+          text: 'Set up how we follow up on emails that could turn into sales: labels for buying intent, automatic reminders and a weekly check of who bought.',
         },
-        { label: 'Video', text: 'I reworked the production pipeline, which now ships 8 videos a month.' },
-        {
-          label: 'Reporting',
-          text: 'I track campaigns with UTM links, Google Analytics 4 and Meta Ads Manager, and report monthly to the marketing lead. Helped grow social engagement by 10%.',
-        },
-        {
-          label: 'Email and content',
-          text: 'I write and publish newsletters to 8,800+ subscribers, plus blog posts and landing pages, and I keep the content calendar.',
-        },
-        {
-          label: 'Voice of the customer',
-          text: 'I turn questions from 50+ physician inquiries a week into ideas for content and campaigns.',
-        },
-        { label: 'Events', text: 'Supported an in-person course in Toronto with 150 attendees.' },
+        { label: '', text: 'Connected Wix, Zapier and Mailchimp so new website contacts land on the right email list.' },
+        { label: '', text: 'Reworked how we make videos. We now publish 8 a month.' },
+        { label: '', text: 'Answer 50+ emails from physicians a week and use what they ask to plan content.' },
+        { label: '', text: 'Helped with an in-person course in Toronto for 150 people.' },
       ],
-      takeaway: 'Reading 50+ questions a week is the best customer research there is.',
+      takeaway: '',
       tools: ['Mailchimp', 'Wix', 'Zapier', 'Google Analytics 4', 'Meta Ads Manager', 'Excel', 'OneUp', 'YouTube Studio', 'Lark'],
       stats: [
         { number: '8,800+', label: 'newsletter subscribers' },
@@ -437,12 +441,12 @@ export const site = {
       bullets: [
         {
           label: '',
-          text: 'Ran registration, scheduling and reminders for a 10-session workshop series with 100+ participants, keeping attendance at 70 to 85%',
+          text: 'Ran sign-ups, scheduling and reminders for ten workshops with 100+ participants. Attendance stayed between 70 and 85%.',
         },
-        { label: '', text: 'Supported early-stage UX research planning for Alice' },
-        { label: '', text: 'Wrote event descriptions and participant materials with a team spanning psychology, ethics and AI' },
+        { label: '', text: 'Helped plan the early UX research for Alice.' },
+        { label: '', text: 'Wrote the event descriptions and participant materials, working with people from psychology, ethics and AI.' },
       ],
-      takeaway: 'Good research starts before the first question, with who shows up.',
+      takeaway: '',
       tools: ['Eventbrite', 'Zoom', 'Google Workspace', 'Notion'],
       stats: [
         { number: '100+', label: 'workshop participants' },
@@ -460,11 +464,11 @@ export const site = {
       location: 'New Delhi, India',
       about: 'An education non-profit focused on early childhood learning.',
       bullets: [
-        { label: '', text: 'Observed 20+ children aged 3 to 6 to see how they engaged with learning materials and games' },
-        { label: '', text: 'Turned feedback from 50+ caregivers into recommendations for content and outreach' },
-        { label: '', text: 'Produced 15+ plain-language visual summaries for families, partners and internal teams' },
+        { label: '', text: 'Sat with 20+ children aged 3 to 6 and took notes on how they used our learning materials and games.' },
+        { label: '', text: 'Went through feedback from 50+ caregivers and recommended changes to our content and outreach.' },
+        { label: '', text: 'Made 15+ visual summaries in plain language for families, partners and our own team.' },
       ],
-      takeaway: 'Research only matters if the people who need it can use it.',
+      takeaway: '',
       tools: ['Field observation', 'Excel', 'Google Sheets', 'Canva'],
       stats: [
         { number: '20+', label: 'children observed' },
@@ -483,11 +487,11 @@ export const site = {
       location: 'Remote',
       about: 'A wellness and nutrition startup selling health food products.',
       bullets: [
-        { label: '', text: 'Grew Instagram engagement by 25% with a content strategy built on user surveys and audience research' },
-        { label: '', text: 'Designed and ran user surveys and usability tests on the product experience' },
-        { label: '', text: 'Created 20+ social posts, including reels and stories' },
+        { label: '', text: 'Planned Instagram content around what people told us in surveys. Engagement went up 25%.' },
+        { label: '', text: 'Wrote and ran the user surveys and usability tests.' },
+        { label: '', text: 'Made 20+ posts, including reels and stories.' },
       ],
-      takeaway: 'Ask people first, then post.',
+      takeaway: '',
       tools: ['Qualtrics', 'Google Forms', 'Excel', 'Canva', 'Instagram Insights'],
       stats: [
         { number: '+25%', label: 'Instagram engagement' },
@@ -505,11 +509,11 @@ export const site = {
       location: 'New Delhi, India',
       about: 'A family-run wellness store.',
       bullets: [
-        { label: '', text: 'Trained and onboarded 5 staff on products, billing and daily routines' },
-        { label: '', text: 'Built schedules and tracked attendance and inventory in Excel' },
-        { label: '', text: 'Rearranged product displays around how customers shopped, lifting sales of featured products' },
+        { label: '', text: 'Trained 5 new staff on products, billing and the daily routine.' },
+        { label: '', text: 'Kept the schedules, attendance and inventory in Excel.' },
+        { label: '', text: 'Moved the displays around to match how people shopped, and the featured products sold more.' },
       ],
-      takeaway: 'My first lesson in reading people in real time.',
+      takeaway: '',
       tools: [],
       stats: [
         { number: '5', label: 'staff trained' },
@@ -548,8 +552,7 @@ export const site = {
     mySort: "How I'd sort them",
     you: 'You',
     me: 'Me',
-    closing:
-      "Support keeps customers happy. Marketing signals tell you what to make next. That's how 50+ emails a week become ideas for content and campaigns.",
+    closing: 'I get 50+ emails a week at work. The ones in the marketing tray turn into content and campaign ideas.',
     playAgain: 'Play again',
     close: 'Close',
     emails: [
@@ -563,7 +566,7 @@ export const site = {
         id: 'time-management',
         text: "Do you have anything on time management? I couldn't find it on your site.",
         tray: 'marketing',
-        reason: 'A content gap. If one person asks, others are searching too.',
+        reason: 'Something is missing from the site. If one person asks, others are looking too.',
       },
       {
         id: 'discount',
@@ -575,37 +578,27 @@ export const site = {
         id: 'newsletter',
         text: 'Loved your last newsletter. Can you send more like it?',
         tray: 'marketing',
-        reason: 'Free feedback on what content works.',
+        reason: 'Tells you which content to make more of.',
       },
       {
         id: 'charged-twice',
         text: 'I was charged twice this month.',
         tray: 'support',
-        reason: 'Billing problem. Solve it, apologize, move on.',
+        reason: 'Billing problem. Fix it and apologize.',
       },
     ],
   },
 
+  // The first two builds are the big tiles. The rest are short lines under them.
   builds: [
     {
       id: 'thread',
       title: 'Thread',
       type: 'Web app',
       status: 'Live',
-      question: 'What helps a daily routine stick?',
-      sections: [
-        {
-          heading: 'What it is',
-          text: 'A web app that builds a daily routine from small habits. It asks about your energy, consistency and goals, then suggests routines to match. You can follow your progress by day, week, month or all time.',
-        },
-        {
-          heading: 'Why I made it',
-          text: "I wanted to turn behavioural psychology, like habit stacking, into something people could use. It's the first product I shipped on my own, using AI-assisted development.",
-        },
-      ],
-      tools: ['JavaScript', 'Claude', 'Netlify'],
+      text: "Builds you a daily routine out of small habits. It asks about your energy, your goals and how consistent you usually are, then suggests something to match. It was the first thing I shipped on my own, with Claude's help.",
       link: { label: 'Try Thread', url: 'https://threadroutinebuilder.netlify.app' },
-      image: null,
+      image: { src: '/images/thread-builder.webp', width: 745, height: 1568, alt: 'Thread on a phone: choosing habits for a morning routine.' },
       interaction: null,
     },
     {
@@ -613,15 +606,7 @@ export const site = {
       title: 'Blush',
       type: 'Mac app',
       status: 'In progress',
-      question: 'What if checking in on your feelings took five seconds?',
-      sections: [
-        {
-          heading: 'What it is',
-          text: "A menu bar app with a small blob character. Log a quick emotion from a popup, or place yourself on a mood grid based on Russell's circumplex model of affect.",
-        },
-        { heading: 'Where it is now', text: 'The popup works. A journal, a trend chart and character animations are next.' },
-      ],
-      tools: ['Tauri', 'React', 'TypeScript', 'Claude Code'],
+      text: "Lives in your menu bar and asks how you're feeling. You pick a word and get on with your day. The check-in below is built, and I'm still working on the rest.",
       link: null,
       image: null,
       interaction: 'blushBlob',
@@ -631,14 +616,7 @@ export const site = {
       title: 'Personal dashboard',
       type: 'Web dashboard',
       status: '',
-      question: '',
-      sections: [
-        {
-          heading: 'What it is',
-          text: 'A dashboard I built to see my day in one place. It pulls live data from Google Calendar, Notion and the weather through a small serverless proxy.',
-        },
-      ],
-      tools: ['HTML', 'JavaScript', 'Netlify', 'Val Town', 'Notion and Google Calendar data'],
+      text: 'My calendar, my Notion tasks and the weather on one page, updated live.',
       link: null, // Private: never link to it or show real data.
       image: null,
       interaction: null,
@@ -648,40 +626,37 @@ export const site = {
       title: 'AI workflows',
       type: 'Automation',
       status: '',
-      question: '',
-      sections: [
-        {
-          heading: 'What it is',
-          text: 'I connected Claude to Notion, Gmail and Google Calendar so it can help me plan my week, keep my trackers up to date and draft follow-ups. I review anything before it goes out.',
-        },
-      ],
-      tools: ['Claude', 'Notion', 'Gmail', 'Google Calendar'],
+      text: 'Claude, connected to my calendar, Gmail and Notion. It helps plan my week and drafts follow-ups. I check everything before it goes out.',
       link: null,
       image: null,
       interaction: null,
     },
   ],
 
-  thisWebsite: { title: 'This website', text: 'Designed and built by me with Claude.' },
+  // The Blush check-in, as in the app's popup (features.blushBlob).
+  blushPopup: {
+    prompt: 'hey, how are you?',
+    note: 'Go on, pick one. Nothing is saved.',
+    moods: [
+      { id: 'happy', label: 'happy' },
+      { id: 'sad', label: 'sad' },
+      { id: 'angry', label: 'angry' },
+      { id: 'anxious', label: 'anxious' },
+      { id: 'okay', label: 'okay' },
+    ],
+  },
 
   about: {
     paragraphs: [
-      'Most marketing decisions come down to one question: why do people do what they do?',
-      'I studied Psychology with a minor in Data Science at UBC because I wanted to answer it from both sides. Psychology explains the why. Data shows how much, how often and whether anything changed.',
-      "In June 2026 I joined The Review Course, a medical education company for family physicians, in customer support. Within about three months I had moved into content and marketing analytics. I still answer the inbox, because it's the best customer research there is: 50+ physicians a week telling us, in their own words, what they're worried about and what they need.",
-      'Before that, I supported UX research at an AI coaching startup, did field research with young children and their caregivers at an education non-profit, and ran user surveys for a wellness brand.',
-      "I also build things. I've launched a routine-building web app, I'm making a mood check-in app for Mac, and I've connected AI tools to my calendar, notes and email to run my own week.",
-      'Outside work, I play poker, scuba dive, read, and redesign my productivity system more often than I should.',
+      'I studied psychology at UBC, with a minor in data science, because I wanted to understand why people do things and be able to measure it.',
+      "I joined The Review Course in customer support in June 2026. About three months later I was working on content and marketing analytics too. I still answer the inbox. It's where family doctors tell us what they're worried about, in their own words, and it's the best customer research we have.",
+      'Before that I helped with UX research at an AI startup, did field research with preschoolers at a non-profit in New Delhi, and ran user surveys for a nutrition brand.',
+      'Outside work I play poker, scuba dive, read, and reorganize my to-do system more often than I should.',
     ],
-    lookingFor: {
-      heading: "What I'm looking for",
-      text: 'A full-time role where understanding customers shapes what a team makes, says and measures.',
-    },
     facts: [
       { label: 'Based in', value: 'Vancouver, BC' },
-      { label: 'Open to', value: 'Roles anywhere in Canada: hybrid, remote or in person' },
-      { label: 'Now', value: 'Marketing and Customer Experience Coordinator at The Review Course in Family Medicine' },
-      { label: 'Education', value: 'BA Psychology, minor in Data Science, University of British Columbia, May 2026' },
+      { label: 'Open to', value: 'Roles anywhere in Canada, hybrid, remote or in person' },
+      { label: 'Studied', value: 'BA Psychology, minor in Data Science, UBC, 2026' },
       { label: 'Work', value: 'Eligible to work full-time in Canada' },
     ],
   },
@@ -691,13 +666,13 @@ export const site = {
       role: 'Head of Editorial Board',
       org: 'The Shriram Millennium School',
       dates: '2021 to 2022',
-      text: "Led a 20-member team across writing, design and publishing, and started the school's first student-run Instagram account.",
+      text: "Led a team of 20 across writing, design and publishing, and started the school's first student-run Instagram account.",
     },
     {
       role: 'Drama Workshop Coordinator',
       org: 'Sarvahitey',
       dates: '2023',
-      text: 'Ran theatre workshops with three other coordinators to build confidence and public speaking for 30 children from underserved communities.',
+      text: 'Ran theatre workshops for 30 children from underserved communities with three other coordinators.',
     },
     {
       role: 'Tutor',
@@ -709,60 +684,10 @@ export const site = {
 
   skills: {
     groups: [
-      {
-        name: 'Marketing',
-        items: ['Mailchimp', 'email newsletters', 'content calendars', 'Wix', 'Zapier', 'OneUp', 'Meta Ads Manager', 'YouTube Studio', 'Canva'],
-        usedFor: [
-          { skill: 'Mailchimp', note: 'Newsletters to 8,800+ subscribers' },
-          { skill: 'Zapier', note: 'Moving website contacts into the right Mailchimp list' },
-        ],
-      },
-      {
-        name: 'Analytics and data',
-        items: [
-          'Google Analytics 4 (certified)',
-          'UTM tracking',
-          'campaign reporting',
-          'Excel',
-          'Python (pandas, scikit-learn, SHAP)',
-          'R',
-          'SPSS',
-          'STATA',
-          'Altair',
-        ],
-        usedFor: [
-          { skill: 'Google Analytics 4', note: 'Monthly campaign reports at The Review Course' },
-          { skill: 'Excel', note: 'UTM links and tracking at The Review Course, field data at Rocket Learning' },
-          { skill: 'Python', note: 'The purchase prediction model and the bank dashboards' },
-          { skill: 'R, SPSS and STATA', note: 'Statistics coursework at UBC' },
-        ],
-      },
-      {
-        name: 'Research',
-        items: [
-          'survey design',
-          'Qualtrics',
-          'experiment design',
-          'usability testing',
-          'field observation',
-          'turning feedback into recommendations',
-          'research ethics',
-        ],
-        usedFor: [
-          { skill: 'Surveys and usability tests', note: 'Product and content research at YumFuel' },
-          { skill: 'Field observation', note: '20+ children at Rocket Learning' },
-        ],
-      },
-      {
-        name: 'Building and AI',
-        items: ['Claude', 'Claude Code', 'ChatGPT', 'AI-assisted coding', 'JavaScript', 'React', 'Docker', 'Netlify'],
-        usedFor: [{ skill: 'Claude Code', note: 'Building Blush' }],
-      },
-      {
-        name: 'Working with people',
-        items: ['clear writing', 'presenting findings', 'stakeholder updates', 'customer support'],
-        usedFor: [],
-      },
+      { name: 'Marketing', items: ['Mailchimp', 'Newsletters', 'Content calendars', 'Meta Ads Manager', 'Zapier', 'Wix', 'OneUp', 'YouTube Studio', 'Canva'] },
+      { name: 'Data', items: ['Google Analytics 4', 'UTM tracking', 'Campaign reporting', 'Excel', 'Python (pandas, scikit-learn)', 'R', 'SPSS', 'STATA', 'Altair'] },
+      { name: 'Research', items: ['Surveys', 'Qualtrics', 'Experiments', 'Usability testing', 'Field observation', 'Research ethics'] },
+      { name: 'Building', items: ['Claude Code', 'Claude', 'ChatGPT', 'JavaScript', 'React', 'Docker', 'Netlify'] },
     ],
     learning: ['SQL'],
   },
@@ -776,9 +701,18 @@ export const site = {
 
   contact: {
     // The only ticket on the site. It sits right above the contact buttons.
-    ticket: { stub: 'Admit one', title: 'Coffee chat', detail: 'Vancouver or video call' },
-    text: "I'm looking for a full-time role in marketing, analytics or consumer insights, where understanding customers shapes what a team makes and says. If that sounds like your team, I'd love to hear from you.",
-    details: ['Vancouver, BC', 'Open to roles across Canada', 'Eligible to work full-time in Canada'],
+    ticket: {
+      stub: 'Admit one',
+      title: 'Coffee chat',
+      detail: 'Vancouver or video call',
+      hint: 'Tear off the stub to copy my email.',
+      done: 'Email copied.',
+      failed: 'Copy did not work. The address is selected, so you can copy it yourself.',
+      tearLabel: 'Tear off the stub to copy my email',
+      restoreLabel: 'Put the stub back',
+    },
+    text: "I'm looking for a full-time role in marketing analytics or consumer insights, in Vancouver or anywhere else in Canada. Email is the easiest way to reach me.",
+    details: ['Vancouver, BC', 'Eligible to work full-time in Canada'],
     buttons: [
       { label: 'Copy email', action: 'copyEmail', style: 'primary' },
       { label: 'Resume', link: 'resume', style: 'secondary' },

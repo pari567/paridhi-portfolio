@@ -1,0 +1,39 @@
+.tiles { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(16px, 2vw, 24px); }
+.tile { position: relative; border-radius: 10px; padding: clamp(24px, 3vw, 40px); overflow: hidden; min-width: 0; }
+.tile h3 {
+  margin-top: 14px; font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(52px, 6.4vw, 92px); line-height: .95;
+}
+.tile-text > p:not(.label) { margin-top: 14px; max-width: 38ch; font-size: clamp(17px, 1.4vw, 19px); }
+.tile .text-link { margin-top: 10px; }
+.build-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.status-tag { padding: 2px 10px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 11px; }
+
+.tile[data-build="thread"] {
+  background: var(--sage-deep); color: var(--paper);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: clamp(20px, 3vw, 40px);
+}
+.tile[data-build="thread"] .text-link { color: var(--butter); }
+.tile[data-build="thread"] :focus-visible { outline-color: var(--butter); }
+/* The phone runs off the bottom of the tile. */
+.phone {
+  align-self: end; height: 540px; margin-bottom: calc(clamp(24px, 3vw, 40px) * -1); overflow: hidden;
+  border: 7px solid var(--ink); border-bottom: 0; border-radius: 30px 30px 0 0; background: #f5f0e6;
+}
+.phone img { width: 100%; height: auto; }
+
+.tile[data-build="blush"] { background: var(--blush); display: flex; flex-direction: column; gap: 26px; }
+
+.small-builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(28px, 5vw, 64px); margin-top: clamp(28px, 3.4vw, 44px); }
+.small-builds .label { color: var(--cherry); }
+.small-builds h3 { margin-top: 6px; font-family: var(--f-serif); font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 24px; line-height: 1.2; }
+.small-builds li > p:not(.label) { margin-top: 6px; max-width: 48ch; }
+
+@media (max-width: 960px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .tile[data-build="thread"] { grid-template-columns: minmax(0, 1fr); }
+  .phone { height: 360px; width: min(240px, 80%); justify-self: center; }
+  .small-builds { grid-template-columns: minmax(0, 1fr); }
+}

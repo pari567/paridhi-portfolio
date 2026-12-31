@@ -1,5 +1,7 @@
 # Content: the single source of truth
 
+> **Updated December 29, 2026.** The wording on the site now lives in `src/content/site.js` and was rewritten to be plainer and shorter. Don't copy wording from this file back into the site. Use this file for facts, numbers and the list of things to keep off the site.
+
 All copy and facts for the site. Use this exact copy. Don't invent facts, numbers, links or quotes. If something is missing, stop and ask Paridhi.
 
 This file is in a public repo, so it contains nothing private. Private notes stay out of the repo.
@@ -185,7 +187,7 @@ These matter as much as my work experience. Give each one its full story.
 **Tools:** Python, Altair, Vega-Lite, pandas, Jupyter
 
 **Findings from my two views (my individual report):**
-- Single clients subscribed more often than married clients at every education level, and university-educated clients more often than those with basic education.
+- Single clients subscribed more often than married clients at most education levels, and university-educated clients more often than those with basic education.
 - Age showed a U-shape: the youngest (18 to 25) and oldest (65+) groups had the highest subscription rates.
 - Subscriptions clustered when interest rates were low and employment was recovering.
 - Loan status made little difference (subscription rates from 10.7% to 11.7%).
